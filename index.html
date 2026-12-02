@@ -66,6 +66,7 @@ body.inpage #stage::before{opacity:1}
 /* collection : projet actif */
 #info{position:fixed;left:var(--pad);bottom:132px;width:min(40vw,560px);z-index:10;display:flex;flex-direction:column;gap:14px;transition:opacity .4s}
 #info h1{font-size:clamp(52px,6.1vw,88px)}
+#info > .k{display:none}   /* pas de ligne « 20 / 54 — catégorie » au-dessus du titre : le compteur est déjà en bas */
 #info p{font-size:18px;color:rgba(255,255,255,.72)}
 #info .btn{align-self:flex-start;margin-top:12px}
 .swap-in{animation:sw .55s cubic-bezier(.2,.7,.2,1)}
@@ -669,6 +670,13 @@ function layout(){
   });
 }
 let shown = -1, sweeping = true;
+addEventListener('resize', () => fitTitle());
+/* titre : jamais plus de deux lignes — la taille baisse juste ce qu'il faut */
+function fitTitle(){
+  const h = $('#info h1'); if (!h) return; h.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(h).fontSize); const min = fs * .5;
+  while (h.getBoundingClientRect().height > fs * .86 * 2.4 && fs > min){ fs -= 2; h.style.fontSize = fs + 'px'; }
+}
 function info(){
   if (document.body.classList.contains('inpage') || sweeping) return;
   if (Math.abs(target - cur) > .3) return;   // le titre change quand l'affiche arrive vraiment
@@ -677,12 +685,12 @@ function info(){
   if (isD(i)){ const g = DIV[i];
     box.innerHTML = `<span class="k">${pad(k+1)} / ${pad(list.length)} — Projet · ${g.items.length} affiche${g.items.length > 1 ? 's' : ''}</span><h1 class="disp">${g.name}</h1><p>${g.sub}</p><button class="btn g" id="dgo">${g.items.length > 1 ? 'Voir les affiches' : "Voir l'affiche"}<i>→</i></button>`;
     $('#dgo').onclick = () => { target = k + 1; };
-    box.classList.remove('swap-in'); void box.offsetWidth; box.classList.add('swap-in');
+    fitTitle(); box.classList.remove('swap-in'); void box.offsetWidth; box.classList.add('swap-in');
     $('#count').textContent = `${pad(k+1)} / ${pad(list.length)}`; $('#prog').style.width = (list.length>1 ? 100*k/(list.length-1) : 100)+'%';
     setStage(ITEMS[g.items[0]]); return; }
   const it = ITEMS[i], [a, b] = split(it.t);
   box.innerHTML = `<span class="k">${pad(k+1)} / ${pad(list.length)} — ${it.salle}</span><h1 class="disp">${a}</h1><p>${b || it.sub}</p><a class="btn g" href="#/projet/${it.slug}">Voir le projet<i>→</i></a>`;
-  box.classList.remove('swap-in'); void box.offsetWidth; box.classList.add('swap-in');
+  fitTitle(); box.classList.remove('swap-in'); void box.offsetWidth; box.classList.add('swap-in');
   $('#count').textContent = `${pad(k+1)} / ${pad(list.length)}`;
   $('#prog').style.width = (list.length>1 ? 100*k/(list.length-1) : 100)+'%';
   setStage(it);
@@ -947,15 +955,16 @@ addEventListener('hashchange', route);
 /* téléphone : l'affiche active tient entière entre le menu et le titre, au centre */
 let mS = .62, mX = 0, mY = 0;
 function fitMobile(){
+  // téléphone : cadrage FIXE (plus de zoom / dézoom qui suit chaque affiche) — calé sur la plus haute (format story), recalculé seulement si l'écran change
   if (!MOB()){ if (rig.style.transform) rig.style.transform = ''; return; }
   if (document.body.classList.contains('inpage')) return;
-  const a = plates[list[Math.max(0, Math.min(list.length-1, Math.round(cur)))]]; if (!a) return;
-  const r = a.querySelector('.face').getBoundingClientRect(), ib = $('#info').getBoundingClientRect();
-  const top = 116, bot = ib.top - 16;
-  if (r.height > 0 && Math.abs(target - cur) < .35){
-    const sc = Math.min((bot - top) / r.height, innerWidth*.84 / r.width);
-    mS = Math.max(.3, Math.min(1.2, mS * (1 + (sc - 1)*.18)));
-    mX += (innerWidth/2 - (r.left + r.width/2))*.18; mY += ((top + bot)/2 - (r.top + r.height/2))*.18;
+  const key = innerWidth + 'x' + innerHeight;
+  if (fitMobile.key !== key){
+    fitMobile.key = key;
+    const top = 116, bot = Math.round(innerHeight * .545), story = W / 0.5625;   // zone fixe entre le menu et le titre
+    mS = Math.max(.3, Math.min(1, (bot - top) / (story * 1.08)));
+    mX = innerWidth/2 - innerWidth*.52;
+    mY = bot - 6 - innerHeight*.46;
   }
   rig.style.transform = `translate(${mX}px,${mY}px) scale(${mS}) rotateX(9deg) rotateY(-40deg)`;
 }
