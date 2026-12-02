@@ -73,7 +73,7 @@ body.inpage #stage::before{opacity:1}
 
 /* la rangée */
 #scene{position:fixed;inset:0;perspective:1500px;perspective-origin:55% 50%;z-index:5;transition:opacity .4s}
-#rig{position:absolute;left:57%;top:66%;transform-style:preserve-3d;transform:rotateX(9deg) rotateY(-40deg)}
+#rig{position:absolute;left:55.5%;top:66%;transform-style:preserve-3d;transform:scale(1.12) rotateX(9deg) rotateY(-40deg)}
 .plate{position:absolute;left:0;bottom:0;transform-origin:50% 100%;transform-style:preserve-3d;cursor:pointer;will-change:transform}
 .plate .face{position:absolute;inset:0;border-radius:3px;overflow:hidden;box-shadow:0 30px 50px -20px rgba(0,0,0,.7);-webkit-box-reflect:below 4px linear-gradient(transparent 72%,rgba(255,255,255,.14));transition:box-shadow .6s}
 .plate:not(.dim) .face{box-shadow:0 0 0 1px rgba(255,245,230,.4),0 40px 80px -20px rgba(0,0,0,.95),0 0 130px var(--glow)}
@@ -82,6 +82,8 @@ body.inpage #stage::before{opacity:1}
 .plate .edge{position:absolute;top:0;bottom:0;right:-7px;width:14px;transform:rotateY(90deg);background:linear-gradient(90deg,rgba(150,210,255,.55),rgba(220,245,255,.25) 50%,rgba(150,210,255,.5));border-radius:2px}
 .plate.dim img{filter:brightness(.42) saturate(.7)}
 .plate.hide{pointer-events:none}
+.plate .edge{display:none}   /* les tranches perpendiculaires faussaient le tri 3D de Chrome (affiches dessinées devant celle de tête) */
+.plate .face{border-right:2px solid rgba(190,230,255,.55)}
 /* intercalaire de projet : plaque de verre grisée, posée devant les affiches du projet */
 .plate.div .face{-webkit-box-reflect:none;border-radius:6px;background:linear-gradient(160deg,rgba(150,160,175,.44),rgba(70,78,92,.54) 55%,rgba(110,120,138,.46));box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
 .plate.div:not(.dim) .face{box-shadow:0 0 0 1px rgba(235,245,255,.5),0 40px 80px -20px rgba(0,0,0,.85),0 0 110px var(--glow)}
@@ -578,7 +580,7 @@ const plates = ITEMS.map((it,i) => {
   const h = Math.round(W / it.r), el = document.createElement('div');
   el.className = 'plate'; el.style.width = W+'px'; el.style.height = h+'px'; el.style.marginLeft = (-W/2)+'px';
   el.innerHTML = `<div class="face"><img src="img/t/${it.slug}.webp" alt="${it.t}" loading="lazy" decoding="async"></div><div class="edge"></div>`;
-  el.addEventListener('click', e => { e.stopPropagation(); if (drag && drag.moved) return; const k = list.indexOf(i); if (k < 0) return; if (Math.abs(k - cur) < .5) openSlug(it.slug); else target = k; });
+  el.addEventListener('click', e => { e.stopPropagation(); if (drag && drag.moved) return; const k = list.indexOf(i); if (k < 0) return; if (Math.abs(k - cur) < .5 || OPEN[i] > .6) openSlug(it.slug); else target = k; });
   rig.appendChild(el); return el;
 });
 /* projets : une plaque de verre grisée s'intercale devant les affiches de chaque projet (pour l'instant : BC Roëze) */
@@ -587,6 +589,7 @@ const PROJECTS = [
   {name:'Guécélard', sub:'Les débuts', s:['journee-de-detection-u15-feminines','guecelard-vs-mulsanne-demi-finale-coupe-de-la-sarthe']},
   {name:'BC Roëze', sub:'Le club · 2025-2026', salle:'Le club'},
   {name:'Hermine de Nantes', sub:'Championnat de France', s:['playoff-mode-activated-hermine-de-nantes-vs-ada-blois']},
+  {name:'LNB', sub:'Le Mans Sarthe Basket · Élie Okobo', s:['le-mans-sarthe-basket-quart-de-finale-game-1','elie-okobo-mvp']},
   {name:'NBA Global Games', sub:'Berlin & Londres · Magic vs Grizzlies', s:['nba-berlin-game-magic-vs-grizzlies','nba-london-game-magic-vs-grizzlies']},
   {name:'Spurs', sub:'NBA', s:['dpoy-victor-wembanyama','conference-finals-spurs-vs-thunder']},
   {name:'Boston Celtics', sub:'NBA', s:['they-are-back-tatum-brown']},
@@ -604,7 +607,7 @@ PROJECTS.forEach(g => {
   const h = Math.round(W / 0.5625), el = document.createElement('div');
   el.className = 'plate div'; el.style.width = W+'px'; el.style.height = h+'px'; el.style.marginLeft = (-W/2)+'px';
   el.innerHTML = `<div class="face"><img class="fr" src="img/t/${ITEMS[g.items[0]].slug}.webp" alt=""><div class="dn"><span>Projet</span><b style="${g.name.length > 12 ? "font-size:34px" : ""}">${g.name}</b><i>${g.items.length} affiche${g.items.length > 1 ? 's' : ''}</i></div></div><div class="edge"></div>`;
-  el.addEventListener('click', e => { e.stopPropagation(); if (drag && drag.moved) return; const k = list.indexOf(g.idx); if (k < 0) return; target = Math.abs(k - cur) < .5 ? k + 1 : k; });
+  el.addEventListener('click', e => { e.stopPropagation(); if (drag && drag.moved) return; const k = list.indexOf(g.idx); if (k < 0) return; target = Math.abs(k - cur) < .5 || OPEN[g.idx] > .6 ? k + 1 : k; });
   rig.appendChild(el); plates.push(el);
 });
 const DIV = Object.fromEntries(PROJECTS.map(g => [g.idx, g])), isD = i => DIV[i] !== undefined;
@@ -617,26 +620,59 @@ function fullList(){
 }
 list = fullList();
 const ease = x => x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2;
+/* défilement en ligne : chaque affiche reste à sa place sur la ligne et pivote sur elle-même (de tranche → de face).
+   Les places s'écartent selon la largeur qu'occupe chaque affiche : elles ne peuvent jamais se traverser. */
+const AN = {far:0, base:34, gap:10, sc:.22, px:0, pz:0, side:60, lg:250, hoverIn:.12, hoverOut:.22};
+const OPEN = plates.map(() => 0);   // ouverture animée de chaque plaque (0 = de tranche, 1 = de face)
+let hov = -1, hovT = 0, lastL = performance.now();
+// survol : on suit la position de la souris et on teste, à chaque image, si elle est sur la zone de l'affiche de tête
+// (zone élargie, et plus large encore une fois l'affiche ouverte : pas de clignotement quand elle pivote)
+const mouse = {x:-1, y:-1, on:false};
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, {passive:true});
+document.addEventListener('mouseleave', () => { mouse.on = false; });
+function hoverTest(){
+  if (!mouse.on || drag || document.body.classList.contains('inpage') || sweeping){ hov = -1; return; }
+  const k = Math.round(target), i = list[k]; if (i === undefined){ hov = -1; return; }
+  const f = plates[i].querySelector('.face'); if (!f){ hov = -1; return; }
+  const r = f.getBoundingClientRect(), cx = r.left + r.width/2, o = OPEN[i];
+  const hw = Math.max(r.width/2, 95) + (o > .05 ? 40 : 20), top = r.top - (o > .05 ? 40 : 20), bot = r.bottom + 30;
+  hov = Math.abs(mouse.x - cx) < hw && mouse.y > top && mouse.y < bot ? i : -1;
+}
 function layout(){
+  hoverTest();
+  const now = performance.now(), dt = Math.min(.1, (now - lastL)/1000); lastL = now;
+  const n = list.length, ext = new Array(n), pos = new Array(n), ang = new Array(n), scl = new Array(n);
+  for (let k = 0; k < n; k++){
+    const i = list[k];
+    const want = i === hov && k === Math.round(target) && !drag ? 1 : 0;   // toutes restent de profil ; seule l'affiche en tête de pile, survolée, se met de face
+    OPEN[i] += (want - OPEN[i]) * (1 - Math.exp(-dt / (want > OPEN[i] ? AN.hoverIn : AN.hoverOut) * 3));
+    const o = OPEN[i]; ang[k] = AN.far + (40 - AN.far) * o; scl[k] = 1 + AN.sc * o;
+    ext[k] = Math.max(AN.base, W * scl[k] * Math.abs(Math.sin(ang[k] * Math.PI/180)) + 14);   // place occupée sur la ligne : les voisines s'écartent juste assez
+  }
+  for (let k = 0; k < n; k++) pos[k] = k ? pos[k-1] + Math.max(AN.base, ext[k-1]/2 + ext[k]/2 + AN.gap * Math.max(OPEN[list[k-1]], OPEN[list[k]])) : 0;
+  const c0 = Math.max(0, Math.min(n-1, Math.floor(cur))), c1 = Math.min(n-1, c0 + 1), f = cur - c0;
+  const anchor = pos[c0] + (pos[c1] - pos[c0]) * f;
+  let kh = -1, oh = 0; for (let k = 0; k < n; k++){ const o = OPEN[list[k]]; if (o > oh + .001){ oh = o; kh = k; } }   // l'affiche la plus ouverte (survolée, ou qui se referme)   // celles devant l'affiche survolée glissent sur le côté pour la dégager
   plates.forEach((el,i) => {
     const k = list.indexOf(i);
     if (k < 0){ el.style.opacity = 0; el.classList.add('hide'); el.style.transform = `translate3d(0,0,${-30*GAP}px)`; return; }
     const d = k - cur, ad = Math.abs(d);
-    if (ad > (innerWidth < 700 ? 7 : 16)){ el.style.display = 'none'; return; } el.style.display = '';
+    if (d < -6 || d > (innerWidth < 700 ? 7 : 14)){ el.style.display = 'none'; return; } el.style.display = '';
     el.classList.remove('hide');
-    const pull = ease(Math.max(0, 1 - ad));
-    const z = (d < 0 ? -d*GAP*0.5 : -d*GAP) + pull*60, x = pull*W*0.8, ry = pull*40;
-    el.style.transform = `translate3d(${x}px,0,${z}px) rotateY(${ry}deg) scale(${1+pull*(MOB() ? .32 : .2)})`;   // PC : un peu moins grande, les formats story ne touchent plus le haut de l'écran
-    el.style.opacity = d < -2 ? Math.max(0, 1-(-d-2)/1.5) : (ad > 13 ? Math.max(0, 1-(ad-13)/3) : 1);
-    el.style.pointerEvents = el.style.opacity < .2 ? 'none' : '';
-    el.classList.toggle('dim', ad > .5);
+    const z = -(pos[k] - anchor) + OPEN[i]*AN.pz, x = OPEN[i] * AN.px - (kh >= 0 && k < kh ? AN.side * oh : 0) - (d < 0 ? AN.lg * Math.min(1, -d) : 0);   // les affiches passées se rangent à gauche, en laissant voir l'affiche en tête   // celle qui s'ouvre sort un peu de la ligne, vers nous
+    el.style.transform = `translate3d(${x}px,0,${z}px) rotateY(${ang[k]}deg) scale(${scl[k] * (MOB() ? 1.1 : 1)})`;
+    const op = d < -5 ? Math.max(0, 1 + (d+5)) : (d > 11 ? Math.max(0, 1-(d-11)/3) : 1);   // pas de demi-transparence devant : les passées restent nettes à gauche
+    el.style.opacity = op;
+    el.style.pointerEvents = op < .2 ? 'none' : '';
+    el.classList.toggle('dim', hov >= 0 ? OPEN[i] < .5 : ad > .5);
     el.style.zIndex = Math.round(100 - ad*3);
   });
 }
 let shown = -1, sweeping = true;
 function info(){
   if (document.body.classList.contains('inpage') || sweeping) return;
-  const k = Math.round(cur), i = list[Math.max(0, Math.min(list.length-1, k))]; if (i === undefined || i === shown) return; shown = i;
+  if (Math.abs(target - cur) > .3) return;   // le titre change quand l'affiche arrive vraiment
+  const k = Math.round(target), i = list[Math.max(0, Math.min(list.length-1, k))]; if (i === undefined || i === shown) return; shown = i;
   const box = $('#info');
   if (isD(i)){ const g = DIV[i];
     box.innerHTML = `<span class="k">${pad(k+1)} / ${pad(list.length)} — Projet · ${g.items.length} affiche${g.items.length > 1 ? 's' : ''}</span><h1 class="disp">${g.name}</h1><p>${g.sub}</p><button class="btn g" id="dgo">${g.items.length > 1 ? 'Voir les affiches' : "Voir l'affiche"}<i>→</i></button>`;
@@ -925,8 +961,12 @@ function fitMobile(){
 }
 
 /* boucle */
+let vel = 0, lastT = performance.now();
 function tick(){
-  cur += (target - cur) * 0.11; if (Math.abs(target-cur) < .001) cur = target;
+  const now = performance.now(); let dt = Math.min(.25, (now - lastT) / 1000); lastT = now;
+  // ressort amorti : même vitesse sur tous les écrans (même si l'ordinateur rame), arrivée franche sans traîne
+  const w0 = 11; while (dt > 0){ const h = Math.min(dt, 1/120); vel += (w0*w0*(target - cur) - 2*w0*vel) * h; cur += vel * h; dt -= h; }
+  if (Math.abs(target-cur) < .003 && Math.abs(vel) < .05){ cur = target; vel = 0; }
   if (sweeping && !document.body.classList.contains('intro') && Math.abs(target-cur) < .6){ sweeping = false; document.body.classList.remove('sweep'); }
   layout(); info(); fitMobile();
   if (document.body.classList.contains('inpage')) $('#xrig').style.transform = `translateX(${explode*xw*.3}px) scale(${1 - explode*(innerWidth < 700 ? .3 : .1)}) rotateY(${-22 - explode*20 + mx*30}deg) rotateX(${6 + explode*4 - my*12}deg)`;
