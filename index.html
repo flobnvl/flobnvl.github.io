@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 img{display:block}
 :focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
-.k{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.k{font-size:14px;font-weight:500;letter-spacing:-.005em;color:rgba(255,255,255,.72)}   /* petits textes façon iOS : casse normale, pas d'espacement, lisibles */
 .disp{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:.005em;text-wrap:balance}
 .g{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 45%,rgba(255,255,255,.08));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 24px 60px -24px rgba(0,0,0,.7)}
 .btn{display:inline-flex;align-items:center;gap:12px;padding:12px 14px 12px 22px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .2s,background .2s}
@@ -42,9 +42,10 @@ img{display:block}
 .btn i{width:28px;height:28px;border-radius:999px;background:#fff;color:#0a0b0d;display:grid;place-items:center;font-style:normal;font-size:14px;transition:transform .3s}
 .btn:hover i{transform:translateX(3px)}
 .btn.plain{padding:12px 20px}
+.btn.back{padding:12px 22px 12px 14px;flex:0 0 auto}   /* flèche de retour avant le texte */
 .pill{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600}
 .draft{position:relative}
-.draft::after{content:"Proposé · à valider";position:absolute;right:0;top:-26px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#ffd58a;opacity:.85}
+.draft::after{content:none}
 
 /* la salle */
 #stage{position:fixed;inset:0;overflow:hidden}
@@ -57,7 +58,9 @@ body.inpage #stage::before{opacity:1}
 @media (max-width:900px){#stage::before{background:rgba(4,5,7,.35)}}
 
 /* barre */
-#brand{position:fixed;left:var(--pad);top:40px;z-index:60;font-size:15px;font-weight:600;letter-spacing:-.01em;transition:opacity .8s}
+#brand{position:fixed;left:calc(var(--pad) - 16px);top:31px;z-index:60;font-size:15px;font-weight:600;letter-spacing:-.01em;padding:9px 16px;border-radius:999px;border:1px solid transparent;transition:opacity .8s,background .35s,border-color .35s,box-shadow .35s,backdrop-filter .35s}
+/* quand le contenu passe sous le nom : même pastille de verre que le menu (rien tant que la page n'a pas défilé) */
+body.scrolled #brand{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 45%,rgba(255,255,255,.08));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 12px 30px rgba(0,0,0,.25)}
 #nav{position:fixed;right:56px;top:30px;z-index:60;display:flex;gap:2px;padding:5px;border-radius:999px;transition:opacity .8s}
 #nav button{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:rgba(255,255,255,.9);transition:color .2s,background .2s}
 #nav button:hover{color:#fff}
@@ -92,9 +95,9 @@ body.inpage #stage::before{opacity:1}
 .plate.div .face .fr{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(9px) grayscale(.5) brightness(.75);opacity:.32}
 .plate.div .edge{background:linear-gradient(90deg,rgba(200,210,225,.75),rgba(120,130,145,.45) 50%,rgba(200,210,225,.7))}
 .plate.div .dn{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 16px;transition:opacity .45s}
-.plate.div .dn span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.88);margin-bottom:12px}
+.plate.div .dn span{font-size:14px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:10px}
 .plate.div .dn b{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:46px;line-height:.9;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.4)}
-.plate.div .dn i{font-style:normal;margin-top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.plate.div .dn i{font-style:normal;margin-top:12px;font-size:13px;color:rgba(255,255,255,.75)}
 .plate.div .dn::before{content:"";width:28px;height:1px;background:rgba(255,255,255,.6);margin-bottom:14px}
 .plate.div.dim .dn{opacity:.55}
 #foot{position:fixed;left:var(--pad);right:var(--pad);bottom:60px;z-index:20;display:flex;align-items:center;gap:20px;transition:opacity .4s}
@@ -118,7 +121,7 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
 
 /* 02 — en-tête de fiche */
 #p-hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:48px;padding:120px 0 80px}
-#p-hero h1{font-size:clamp(56px,6.4vw,104px);margin:14px 0 12px;overflow-wrap:anywhere}
+#p-hero h1{font-size:clamp(56px,6.4vw,104px);margin:14px 0 12px;overflow-wrap:normal}
 #p-hero .sub{font-size:20px;color:rgba(255,255,255,.75)}
 #p-hero .brief{margin-top:34px;max-width:46ch}
 #p-hero .brief p{font-size:19px;line-height:1.5;color:rgba(255,255,255,.9);margin-top:10px}
@@ -154,7 +157,7 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
 .ly.cover{box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .ly.dim{opacity:.12}
 #p-steps li{cursor:default}
-.ly .lbl{position:absolute;left:0;top:-40px;white-space:nowrap;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transition:opacity .4s}
+.ly .lbl{position:absolute;left:0;top:-40px;white-space:nowrap;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;transition:opacity .4s}
 
 /* 02c — dans le détail : pile de cartes */
 #p-formats .frow{display:flex;gap:32px;justify-content:center;align-items:flex-end;margin-top:44px}
@@ -162,7 +165,8 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
 #p-formats .fm{padding:10px;border-radius:16px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 #p-formats .fm img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
 #p-formats .fm:hover{transform:translateY(-8px)}
-#p-formats figcaption{white-space:nowrap;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#p-formats .fm.keep{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.26) 45%,rgba(255,255,255,.4));border-color:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 24px 60px rgba(0,0,0,.35)}   /* version retenue : verre plus clair */
+#p-formats figcaption{white-space:nowrap;font-size:14px;font-weight:500;color:rgba(255,255,255,.72)}
 #p-detail .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
 #stack{position:relative;height:560px}
 .card{position:absolute;left:50%;top:50%;width:250px;height:334px;margin:-167px 0 0 -125px;border-radius:18px;overflow:hidden;cursor:zoom-in;background-repeat:no-repeat;box-shadow:0 30px 70px -25px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.22);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -181,23 +185,143 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
 .fact{border-radius:var(--r);padding:26px 26px 30px;display:flex;flex-direction:column;gap:12px;min-height:190px}
 .fact p{font-size:17px;line-height:1.5;color:rgba(255,255,255,.9)}
 
-/* 02e — prochain match */
-#p-next a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:36px;border-radius:28px;padding:22px 36px 22px 22px;transition:transform .3s}
-#p-next a:hover{transform:translateY(-3px)}
-#p-next img{width:150px;height:200px;object-fit:cover;border-radius:12px}
-#p-next h3{font-size:clamp(40px,4.6vw,72px)}
-#p-next .arrow{width:64px;height:64px;border-radius:999px;background:#fff;color:#0a0b0d;display:grid;place-items:center;font-size:24px}
+/* 02e — la suite du projet */
+#suite{position:relative}
+.sstick{position:relative;height:min(86vh,760px);box-sizing:border-box;padding-top:24px;display:flex;flex-direction:column;justify-content:center;gap:0;overflow:hidden}
+.sstick .wrap{flex:none}
+#srail{position:relative;flex:1;min-height:0;perspective:1500px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#srail.drag{cursor:grabbing}
+#sring{position:absolute;inset:0;transform-style:preserve-3d}
+.sp{position:absolute;left:50%;top:50%;padding:0;border:0;background:none;cursor:pointer;will-change:transform;backface-visibility:hidden;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.sp img{display:block;width:100%;height:100%;object-fit:cover}
+.sp::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 42%);pointer-events:none}
+.sp span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font-size:15px;font-weight:600;line-height:1.15;text-align:center;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.sp i{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
+.stext{flex:none;text-align:center;padding:0 24px 34px;min-height:110px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.stext .btn{margin-top:6px}
+.sstick h2{font-size:clamp(30px,4vw,56px)}
 .pfoot{display:flex;justify-content:space-between;align-items:center;padding:40px 0 70px;border-top:1px solid var(--line);margin-top:80px}
+
+/* de l'affiche au club entier : l'affiche reste au centre, tout le club se déploie autour au défilement */
+#c-stage{height:300vh;position:relative}
+#c-stage .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cs-items{position:absolute;inset:0}
+.cs-it{position:absolute;left:50%;top:50%;will-change:transform,opacity}
+.cs-it img{display:block;height:100%;width:auto}
+.cs-it.po img{border-radius:6px;box-shadow:0 30px 70px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.18)}
+.cs-it.kit img{filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
+.cs-it.logo img{filter:drop-shadow(0 20px 28px rgba(0,0,0,.6))}
+.cs-cap{position:absolute;left:0;right:0;text-align:center;pointer-events:none;will-change:opacity,transform}
+#cs-a{top:96px}
+#cs-cue{bottom:26px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.92);text-shadow:0 1px 14px rgba(0,0,0,.9)}
+#cs-cue i{width:2px;height:36px;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+#cs-b{bottom:4vh;bottom:4svh;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 var(--pad);text-shadow:0 2px 20px rgba(0,0,0,.7)}
+#cs-b h2{font-size:clamp(44px,5vw,76px);margin:4px 0 0}
+#cs-b p{font-size:clamp(15px,1.3vw,19px);color:rgba(255,255,255,.8)}
+#c-ctx .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+@media (max-width:900px){#c-stage{height:260vh}#cs-a{top:130px}#cs-b h2{font-size:40px}#cs-b p{font-size:14px}#c-ctx .row{grid-template-columns:1fr}}
+
+/* 03 — fiche club : un club entier dans un projet (AS Burdigala) */
+.c-two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.c-card{border-radius:var(--r);padding:28px;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.c-card img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.charte-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;margin-top:44px;align-items:start}
+#c-id .charte{padding:10px;cursor:zoom-in;border-radius:var(--r);display:block;width:100%}
+#c-id .charte img{display:block;width:100%;border-radius:12px}
+.c-side{display:flex;flex-direction:column;gap:12px;position:sticky;top:90px}
+.ctiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ct{position:relative;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);transition:background .25s,border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.ct:hover{transform:translateY(-3px)}
+.ct.on{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+.ct .vis{height:64px;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ct .vis img{max-width:100%;max-height:100%;object-fit:contain}
+.ct b{font-size:12px;font-weight:500;color:rgba(255,255,255,.78)}
+.ct.wide{grid-column:span 3}.ct.wide .vis{height:48px}.ct b{font-size:11px}
+.ct .sws{display:flex;width:100%;height:100%;gap:6px}.ct .sws i{flex:1;border-radius:8px;border:1px solid rgba(255,255,255,.18)}
+.cpanel{border-radius:var(--r);padding:20px 22px;min-height:150px}
+.cpanel h3{font-size:30px;line-height:.95;margin:6px 0 10px}
+.cpanel p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.82)}
+.cpanel .big{margin-top:14px;display:inline-flex}
+.kt{display:flex;gap:6px;margin-top:30px}
+.kt button{padding:9px 18px;border-radius:999px;font-size:14px;font-weight:500;color:rgba(255,255,255,.62);transition:background .25s,color .25s}
+.kt button.on{color:#fff;background:rgba(255,255,255,.14)}
+#c-kit .kit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:24px;align-items:start}
+.kstage{position:relative;border-radius:var(--r);aspect-ratio:1.15;perspective:1400px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(237,83,158,.25),rgba(255,255,255,.03) 70%)}
+.kj{position:relative;width:62%;aspect-ratio:1/1.02;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.kf{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.kf.kb{opacity:0;transition:opacity .5s}
+.kj{transform:none!important;transition:none;transform-style:flat;touch-action:pan-y}
+.kf{backface-visibility:visible;-webkit-backface-visibility:visible}
+.kd{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.kh{position:absolute;top:-4%;bottom:-4%;left:var(--p,50%);width:2px;margin-left:-1px;background:rgba(255,255,255,.85);box-shadow:0 0 14px rgba(237,83,158,.8);pointer-events:none;transition:opacity .4s}
+.kh i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(20,10,16,.6);border:1.5px solid #fff;backdrop-filter:blur(8px)}
+.kh i::before,.kh i::after{content:'';position:absolute;top:50%;width:7px;height:7px;border:solid #fff;border-width:0 0 2px 2px;margin-top:-3.5px}
+.kh i::before{left:11px;transform:rotate(45deg)}.kh i::after{right:11px;transform:rotate(-135deg)}
+.kl{position:absolute;bottom:-9%;font:600 11px/1 var(--f,inherit);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);transition:opacity .4s}
+.kl.a{left:4%}.kl.b{right:12%}
+.kj.flip .kb{opacity:1}.kj.flip #kfront,.kj.flip #kdraw{opacity:0}
+.kj.nodraw .kd,.kj.nodraw .kh,.kj.nodraw .kl{opacity:0!important}
+.kstage.cmp{cursor:ew-resize;touch-action:pan-y}
+.kh{top:-2%!important;bottom:2%!important}
+.kl{bottom:-12%!important}
+.k3d[hidden]{display:none!important}
+.k3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:pan-y;user-select:none}
+.k3d:active{cursor:grabbing}
+.k3d canvas{width:80%;height:80%;pointer-events:none;position:relative;z-index:1}
+.k3d::after{content:'';position:absolute;left:32%;right:32%;bottom:6%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));filter:blur(6px);z-index:0}
+.k3dload{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);height:2px;width:30%;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;transition:opacity .5s;z-index:2}
+.k3dload i{display:block;height:100%;width:0;background:#fff;transition:width .2s}
+.k3dhint{position:absolute;left:20px;bottom:24px;opacity:.7;pointer-events:none;transition:opacity .6s}
+.kstage.hasdrag .k3dhint{opacity:0}
+.kflip{position:absolute;right:20px;bottom:20px;z-index:3}
+#c-kit .back{padding:10px;cursor:zoom-in;border-radius:var(--r);display:block;width:100%}
+#c-kit .back img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+#kphoto{position:relative}#kphoto-img,#kphoto-img2{transition:opacity .75s ease-in-out}#kphoto-img2{position:absolute;inset:10px;width:calc(100% - 20px)!important;height:calc(100% - 20px);aspect-ratio:auto!important;opacity:0}#kdots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:6px;z-index:2;pointer-events:none}#kdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:.3s}#kdots i.on{background:#fff;width:18px;border-radius:4px}
+@media (min-width:901px){#c-kit .kit{align-items:stretch;margin-bottom:46px}#c-kit .kit figure{position:relative;display:flex;flex-direction:column;margin:0}#c-kit .kit .back{flex:1;min-height:0;position:relative}#c-kit .kit .back img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);aspect-ratio:auto}#c-kit .kit figcaption{position:absolute;top:100%;left:0;margin-top:14px}}
+#c-mood .mood{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;margin-top:28px;align-items:center}
+#c-mood .mstage{padding:10px;border-radius:var(--r)}
+#c-mood .mstage video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#000}
+#c-mood .mlist{display:flex;flex-direction:column;gap:12px}
+.mi{display:flex;gap:14px;align-items:center;text-align:left;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);transition:background .25s,border-color .25s,transform .3s;position:relative;overflow:hidden}
+.mi:hover{transform:translateX(4px)}
+.mi.on{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+.mi img{width:64px;height:80px;object-fit:cover;border-radius:9px;flex:none}
+.mi b{display:block;font-size:15px;font-weight:600}.mi small{display:block;margin-top:3px;font-size:13px;color:rgba(255,255,255,.65)}
+.mi i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff;opacity:.85}
+@media (max-width:900px){#c-mood .mood{grid-template-columns:1fr;gap:16px}#c-mood .mstage{max-width:420px;margin:0 auto;width:100%}#c-mood .mlist{order:-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mi{flex-direction:column;padding:8px;gap:8px;text-align:center}.mi:hover{transform:none}.mi img{width:100%;height:64px}.mi small{display:none}.mi b{font-size:12px}}
+#c-kit figcaption,#c-season figcaption,#c-move figcaption{margin-top:14px;font-size:14px;font-weight:500;color:rgba(255,255,255,.72)}
+#c-kit figure,#c-season figure,#c-move figure{margin:0}
+#c-season .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:44px}
+#c-season a{display:block;border-radius:16px;padding:10px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#c-season a:hover{transform:translateY(-8px)}
+#c-season a img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:7px}
+#c-season .ct{display:block;margin-top:10px;font-size:13px;font-weight:500;color:rgba(255,255,255,.72)}
+#c-season figcaption b{display:block;color:#fff;font-weight:600}
+#c-move .phones{display:flex;gap:40px;justify-content:center;align-items:flex-end}
+.phone{width:min(320px,70vw);aspect-ratio:auto;border-radius:40px;padding:8px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 40px 80px -24px rgba(0,0,0,.9)}
+.phone video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;border-radius:32px;background:#000}
+.phone.b{transform:translateY(-36px)}
+#c-sys .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+@media (max-width:900px){
+  .c-two,#c-kit .kit{grid-template-columns:1fr}
+  #c-kit .kit{gap:20px}
+  .sw{gap:8px;padding:14px}.sw div{font-size:12px}
+  .charte-wrap{grid-template-columns:1fr}.c-side{position:static}
+  .kstage{aspect-ratio:1}.kj{width:78%}
+  #c-season .row,#c-sys .row{grid-template-columns:1fr 1fr;gap:12px}
+  #c-move .phones{gap:16px}.phone{border-radius:28px;padding:6px}.phone video{border-radius:22px}.phone.b{transform:translateY(-20px)}
+}
 
 /* 06 — plein écran, loupe en verre liquide */
 #viewer{position:fixed;inset:0;z-index:80;display:none;touch-action:none;background:rgba(3,4,6,.94);backdrop-filter:blur(10px)}
 #viewer.on{display:block;animation:fi .35s ease}
+#v-crop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:18px;background-repeat:no-repeat;box-shadow:0 40px 120px -30px #000}   /* « De près » : la vignette en plein écran */
 #viewer img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:88vw;max-height:88vh;border-radius:6px;box-shadow:0 40px 120px -30px #000;cursor:none}
 #loupe{position:fixed;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;pointer-events:none;background-repeat:no-repeat;opacity:0;transition:opacity .2s;box-shadow:0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 6px rgba(255,255,255,.08),inset 0 10px 22px rgba(255,255,255,.28),inset 0 -14px 24px rgba(0,0,0,.35),0 20px 50px rgba(0,0,0,.6)}
 #loupe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(80% 50% at 35% 18%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
-#viewer .vbar{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px}
-#viewer .vbar button{width:44px;height:44px;border-radius:999px;font-size:16px}
-#viewer .vbar span{padding:0 14px;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+/* flèches de chaque côté de l'écran, jamais sur l'affiche */
+#viewer .varrow{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:999px;font-size:20px;color:#fff;z-index:2}
+#viewer #vprev{left:28px}#viewer #vnext{right:28px}
+@media (max-width:700px){#viewer img{max-height:74vh;top:46%}#viewer .varrow{width:44px;height:44px;font-size:17px;top:auto;bottom:24px;transform:none}#viewer #vprev{left:20px}#viewer #vnext{right:20px}}
 #vclose{position:absolute;right:56px;top:30px}
 
 /* 01b — index */
@@ -278,7 +402,7 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
 #loader .t i{display:block;width:180px;height:1px;margin:22px auto 0;background:var(--faint);position:relative;overflow:hidden}
 #loader .t i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:load 1s ease-out forwards}
 @keyframes load{from{transform:scaleX(0)}}
-#skip{position:absolute;right:32px;bottom:32px;padding:14px 26px;border-radius:999px;color:#fff;font-size:14px;letter-spacing:.14em}
+#skip{position:absolute;right:32px;bottom:32px;padding:14px 26px;border-radius:999px;color:#fff;font-size:15px;font-weight:500}
 #tunnel{cursor:pointer}
 /* lecture auto bloquée (ex. mode économie d'énergie) : gros bouton Entrer au centre de l'image */
 #tunnel.blocked #skip{right:auto;bottom:auto;left:50%;top:calc(50% + 120px);transform:translateX(-50%);padding:18px 38px;font-size:17px;letter-spacing:.14em;animation:pulse 2.4s ease-in-out infinite}
@@ -290,7 +414,7 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
 
 @media (max-width:900px){
   :root{--pad:22px}
-  #brand{top:28px}#nav{right:12px;top:62px}
+  #brand{top:19px}#nav{right:12px;top:62px}
   #info{left:var(--pad);right:var(--pad);width:auto;bottom:96px}
   #foot{bottom:44px}#rig{left:52%;top:46%}
   #p-hero,#p-layers .stick,#p-detail .grid,.cv{grid-template-columns:1fr}
@@ -305,7 +429,6 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
   #xs{flex:1;height:auto;min-height:0}
   #stack{height:460px}#stack:hover .card:nth-child(1){transform:rotate(-8deg) translate(-90px,10px)}#stack:hover .card:nth-child(4){transform:rotate(8deg) translate(90px,10px)}#stack:hover .card:nth-child(2),#stack:hover .card:nth-child(3){transform:none}
   #p-facts .row,.board{grid-template-columns:1fr 1fr}
-  #p-next a{grid-template-columns:auto minmax(0,1fr);gap:18px}#p-next .arrow{display:none}#p-next img{width:96px;height:128px}
   #r-hero{grid-template-columns:1fr}
   /* portant : tous les maillots sur la même tringle, qui se chevauchent */
   #rack .hang{flex-wrap:nowrap;justify-content:center;gap:0;padding-right:4px}
@@ -365,7 +488,7 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
         <div class="k" id="p-crumb" style="margin-top:34px"></div>
         <h1 class="disp" id="p-title"></h1>
         <p class="sub" id="p-sub"></p>
-        <div class="brief draft"><span class="k">Le brief</span><p id="p-brief"></p></div>
+        <div class="brief draft"><p id="p-brief"></p></div>
         <div class="chips" id="p-chips"></div>
       </div>
       <button id="p-poster" class="g" aria-label="Voir l'affiche en plein écran"><img id="p-img" alt=""><span class="pill g zoom">Plein écran ⤢</span></button>
@@ -384,14 +507,6 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
       <div id="xs"><div id="xrig"></div></div>
     </div>
   </section>
-  <section id="p-formats" class="sec">
-    <div class="wrap">
-      <span class="k">Déclinaisons</span>
-      <h2 class="disp">Un visuel, chaque format</h2>
-      <p class="txt">La même affiche pensée pour chaque écran : le post pour le fil, la story en plein écran. Clique sur un format pour l'ouvrir en grand.</p>
-      <div class="frow" id="p-frow"></div>
-    </div>
-  </section>
   <section id="p-detail" class="sec">
     <div class="wrap grid">
       <div>
@@ -400,6 +515,14 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
         <p class="txt">La typo, la matière, les petits choix qu'on ne voit pas de loin. Survole la pile pour l'ouvrir, clique sur une carte pour zoomer.</p>
       </div>
       <div id="stack"></div>
+    </div>
+  </section>
+  <section id="p-formats" class="sec">
+    <div class="wrap">
+      <span class="k" id="p-fk">Déclinaisons</span>
+      <h2 class="disp" id="p-fh">Un visuel, chaque format</h2>
+      <p class="txt" id="p-ft">La même affiche pensée pour chaque écran : le post pour le fil, la story en plein écran. Clique sur un format pour l'ouvrir en grand.</p>
+      <div class="frow" id="p-frow"></div>
     </div>
   </section>
   <section id="p-facts" class="sec">
@@ -414,12 +537,92 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
       </div>
     </div>
   </section>
-  <section id="p-next" class="sec" style="padding-top:40px">
-    <div class="wrap">
-      <span class="k">Prochain match</span>
-      <a id="p-nexta" class="g" href="#/" style="margin-top:18px"><img id="p-nimg" alt=""><div><span class="k" id="p-ncrumb"></span><h3 class="disp" id="p-ntitle" style="margin-top:8px"></h3></div><span class="arrow">→</span></a>
-      <div class="pfoot"><a id="p-preva" class="k" href="#/" style="color:#fff">← Match précédent</a><a href="#/" class="btn g">Retour à la collection<i>→</i></a></div>
+  <div id="p-clubwrap" class="cb" style="display:none">
+  <section id="c-stage" aria-label="De l'affiche au club entier">
+    <div class="stick">
+      <div id="cs-items"></div>
+      <div id="cs-cue" class="cs-cap"><span>Continue de défiler : tout le club se cache derrière</span><i></i></div>
+      <div id="cs-a" class="cs-cap"><span class="k">Une affiche…</span></div>
+      <div id="cs-b" class="cs-cap"><span class="k">Le projet complet</span><h2 class="disp">Un club entier</h2><p>de la charte aux maillots, des affiches aux stories</p></div>
     </div>
+  </section>
+  <section id="c-ctx" class="sec" style="padding-bottom:0">
+    <div class="wrap">
+      <span class="k">Contexte &amp; résultat</span>
+      <h2 class="disp">Créer un club de A à Z</h2>
+      <p class="lead">Le défi : inventer l'identité complète d'un club de football, avec Louis Polaert, et la faire vivre comme un vrai club.</p>
+      <div class="row">
+        <div class="fact g"><span class="k">Le défi</span><p>Nom, blason, charte graphique, maillots, affiches de match, stories : toute l'identité d'un club, de zéro.</p></div>
+        <div class="fact g"><span class="k">Le cadre</span><p>Un projet suivi dans le cadre d'un cours, mené à deux avec Louis Polaert.</p></div>
+        <div class="fact g"><span class="k">La diffusion</span><p>Les visuels sont publiés sur nos réseaux sociaux, comme ceux d'un vrai club au fil de la saison.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="c-id" class="sec">
+    <div class="wrap">
+      <span class="k">La charte graphique</span>
+      <h2 class="disp">Renaître de ses cendres</h2>
+      <p class="txt">Un blason ailé, la devise <em>Ex Cinere Resurgo</em> et trois couleurs : un rose franc, le bordeaux de la ville et une crème douce. Clique sur un élément pour comprendre le choix.</p>
+      <div class="charte-wrap">
+        <button class="charte g" data-z="img/club/burd-charte.webp" data-c="Charte graphique"><img src="img/club/burd-charte.webp" alt="Charte graphique AS Burdigala"></button>
+        <div class="c-side">
+          <div class="ctiles" id="ctiles"></div>
+          <div class="cpanel g" id="cpanel"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="c-kit" class="sec">
+    <div class="wrap">
+      <span class="k">Les maillots</span>
+      <h2 class="disp">Trois tenues</h2>
+      <p class="txt">Domicile, extérieur, gardien : le même blason et le même sponsor, trois couleurs. Tire le curseur pour passer de la construction Photoshop à la version réaliste, et retourne le maillot pour voir le dos.</p>
+      <nav class="kt" id="kt"></nav>
+      <div class="kit">
+        <div class="kstage g" id="kstage"><div class="k3d" id="k3d" hidden><canvas id="k3dc" role="img" aria-label="Maillot extérieur en 3D, glisse pour le faire tourner"></canvas><span class="k3dload" id="k3dload"><i></i></span><span class="k3dhint k">Glisse pour tourner</span></div><div class="kj" id="kj"><div class="kf" id="kfront"></div><div class="kf kd" id="kdraw"></div><div class="kf kb" id="kback"></div><div class="kf kd kb" id="kbdraw"></div><div class="kh" id="kh"><i></i></div><span class="kl a">Photoshop</span><span class="kl b">Réaliste</span></div><button class="pill g kflip" id="kflip">Voir le dos ↻</button></div>
+        <figure><button class="back g" id="kphoto" aria-label="Voir la photo en grand"><img id="kphoto-img" alt=""><img id="kphoto-img2" alt=""><span id="kdots"></span></button><figcaption id="kcap"></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="c-mood" class="sec">
+    <div class="wrap">
+      <span class="k">Le moodboard</span>
+      <h2 class="disp">Ambiances</h2>
+      <p class="txt">Le même aigle, dans trois décors. Choisis une ambiance : la vidéo se lance, puis la suivante prend le relais.</p>
+      <div class="mood">
+        <div class="mstage g"><video id="mvid" muted playsinline preload="none" poster="img/club/mood-plage.webp"></video></div>
+        <div class="mlist" id="mlist"></div>
+      </div>
+    </div>
+  </section>
+  <section id="c-season" class="sec">
+    <div class="wrap">
+      <span class="k">La saison en affiches</span>
+      <h2 class="disp">Les autres affiches</h2>
+      <p class="txt">Le jour de match, la composition, le score, le joueur du mois, l'arrivée d'une recrue. Chaque affiche a sa fiche, avec ses calques.</p>
+      <div class="row" id="c-row"></div>
+    </div>
+  </section>
+  <section id="c-move" class="sec">
+    <div class="wrap c-two">
+      <div>
+        <span class="k">En mouvement</span>
+        <h2 class="disp">Les stories</h2>
+        <p class="txt">Le remplacement en story animée : le joueur qui sort, celui qui entre. Le même cadre, la même patte rose, en mouvement.</p>
+      </div>
+      <div class="phones">
+        <figure><div class="phone"><video data-src="img/club/burd-story2.mp4" poster="img/club/burd-story2.webp" muted loop playsinline preload="none"></video></div><figcaption style="text-align:center">Remplacement</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  </div>
+  <section id="p-next" class="sec" style="padding:40px 0 0">
+    <div id="suite"><div class="sstick">
+      <div class="wrap"><span class="k" id="s-kick">La suite du projet</span><h2 class="disp" id="s-h">Toutes les affiches</h2></div>
+      <div id="srail"><div id="sring"></div></div>
+      <div class="stext"><span class="k" id="s-crumb"></span><a id="s-open" class="btn g" href="#/">Voir l'affiche</a></div>
+    </div></div>
+    <div class="wrap"><div class="pfoot" style="margin-top:0"><a href="#/" class="btn g back"><i>←</i>Retour à la collection</a></div></div>
   </section>
 </main>
 
@@ -516,7 +719,7 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
   <img id="v-img" alt="">
   <div id="loupe"></div>
   <button id="vclose" class="pill g" aria-label="Fermer">Fermer ✕</button>
-  <div class="vbar g"><button id="vprev" aria-label="Affiche précédente">←</button><span id="v-title"></span><button id="vnext" aria-label="Affiche suivante">→</button></div>
+  <div id="v-crop" hidden></div><button id="vprev" class="varrow g" aria-label="Affiche précédente">←</button><button id="vnext" class="varrow g" aria-label="Affiche suivante">→</button><span id="v-title" hidden></span>
 </div>
 
 <!-- 404 -->
@@ -529,10 +732,10 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
 <div id="loader" style="display:none"><div class="t"><b>Florentin Banneville</b><i></i></div></div>
 
 <script>
-const ITEMS = [{"slug": "journee-de-detection-u15-feminines", "t": "Journée de détection — U15 féminines", "y": "2022", "tech": "Photoshop", "ctx": "Une de mes premières affiches, pour le club de basket de Guécélard : journée de détection de l'équipe régionale U15 féminine. Le visuel a été utilisé par le club dans sa communication.", "sub": "Guécélard", "salle": "Les débuts", "cat": "clubs", "st": "Officielle", "r": 0.707, "b": "Donner envie aux jeunes joueuses de venir se montrer : une affiche claire qui pose le cadre (date, lieu, catégorie) et donne de l'ambition à la détection U15 régionale.", "q": "Club de basket de Guécélard (Sarthe)", "u": "Communication du club : annonce de l'événement.", "res": "Visuel utilisé par le club. Mes premières affiches en conditions réelles, avec retours et ajustements."}, {"slug": "guecelard-vs-mulsanne-demi-finale-coupe-de-la-sarthe", "t": "Guécélard vs Mulsanne — Demi-finale Coupe de la Sarthe", "y": "2022", "tech": "Photoshop", "ctx": "Une de mes premières affiches, pour le club de basket de Guécélard : demi-finale de Coupe de la Sarthe face à Mulsanne. Le visuel a été utilisé par le club dans sa communication.", "sub": "Guécélard", "salle": "Les débuts", "cat": "clubs", "st": "Officielle", "r": 0.707, "b": "Faire monter la pression avant une demi-finale de coupe : mettre en scène le duel Guécélard–Mulsanne et rendre l'info du match lisible en un coup d'œil.", "q": "Club de basket de Guécélard (Sarthe)", "u": "Communication du club : annonce de l'événement.", "res": "Visuel utilisé par le club. Mes premières affiches en conditions réelles, avec retours et ajustements."}, {"slug": "we-are-back-montee-en-regional-2", "t": "We Are Back — Montée en Régional 2", "y": "2025", "tech": "Photoshop", "ctx": "Annonce de la montée des U21 du BC Roëze en Régional 2, mise en scène comme une carte d'embarquement. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Annoncer la montée comme un départ en voyage : la carte d'embarquement transforme une info sportive en événement et lance la saison en Régional 2.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : annonce.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["we-are-back-montee-en-regional-2-0.webp", "Fond"], ["we-are-back-montee-en-regional-2-1.webp", "Photos"], ["we-are-back-montee-en-regional-2-2.webp", "Premier plan"], ["we-are-back-montee-en-regional-2-3.webp", "Lumière & textures"]], "lr": 0.5627}, {"slug": "roeze-vs-nantes-sully", "t": "Roëze vs Nantes Sully", "y": "2026", "tech": "Photoshop", "ctx": "Affiche de match U21 Régional 2, construite comme une grille de photos de l'équipe. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Mettre l'équipe au centre : une grille de photos qui présente le groupe et crée de l'attachement dès les premiers matchs.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["roeze-vs-nantes-sully-0.webp", "Fond"], ["roeze-vs-nantes-sully-1.webp", "Texte & infos"], ["roeze-vs-nantes-sully-2.webp", "Lumière & textures"], ["roeze-vs-nantes-sully-3.webp", "Sujet"]], "lr": 0.5627}, {"slug": "game-day-bcr-vs-chantonnay", "t": "Game Day — BCR vs Chantonnay", "y": "2026", "tech": "Photoshop", "ctx": "Match U21 Régional 2, game 7. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Installer un rendez-vous de match reconnaissable, game après game, avec une hiérarchie qui donne l'essentiel en une seconde : adversaire, date, salle.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "roeze-vs-cholet", "t": "Roëze vs Cholet", "y": "2026", "tech": "Photoshop", "ctx": "Match U21 Régional 2, game 8 : le fauve et le médaillon de Cholet Basket. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Jouer avec l'identité de l'adversaire : le fauve et le médaillon de Cholet Basket donnent du caractère au duel.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "gameday-bcr-vs-chalonnes", "t": "Gameday — BCR vs Chalonnes", "y": "2026", "tech": "Photoshop", "ctx": "Match U21 Régional 2, game 9, dimanche 5 avril. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Garder la série cohérente tout en renouvelant le visuel pour le game 9 : même marque de match, nouvelle énergie.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "bcr-vs-mansigne", "t": "BCR vs Mansigné", "y": "2026", "tech": "Photoshop", "ctx": "Match des séniors filles, mis en scène comme un lecteur de musique. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Donner aux séniors filles une affiche à leur image : un lecteur de musique, code du quotidien détourné pour annoncer le match.", "q": "BC Roëze-sur-Sarthe (séniors filles)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "roeze-vs-elan-ligerien-playoff-mode-activated", "t": "Roëze vs Élan ligérien — Playoff mode activated", "y": "2026", "tech": "Photoshop", "ctx": "Match U21 Régional 2, game 10, sous forme de playlist. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Faire sentir que la saison bascule : la playlist « Playoff mode activated » prépare les supporters à la dernière ligne droite.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "job-s-not-finished", "t": "Job's Not Finished", "y": "2026", "tech": "Photoshop", "ctx": "Annonce de la qualification des U21 pour les playoffs régionaux, première de l'histoire du club, façon une de journal. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.75, "b": "Célébrer une qualification historique sans s'arrêter là : la une de journal donne du poids à l'événement, le titre rappelle que l'objectif reste devant.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : annonce.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "demi-finale-bcr-vs-jalt", "t": "Demi-finale — BCR vs JALT", "y": "2026", "tech": "Photoshop", "ctx": "Demi-finale des playoffs U21 Régional 2, 24 mai. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.75, "b": "Monter d'un cran pour une demi-finale : plus de tension et de contraste pour remplir la salle le 24 mai.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["demi-finale-bcr-vs-jalt-0.webp", "Photo"], ["demi-finale-bcr-vs-jalt-1.webp", "Étalonnage"], ["demi-finale-bcr-vs-jalt-2.webp", "Texte & infos"]], "lr": 0.75}, {"slug": "welcome-back-maxence", "t": "Welcome Back Maxence", "y": "2026", "tech": "Photoshop", "ctx": "Annonce du retour d'un joueur au club. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Annoncer un retour au club comme un transfert de pro : valoriser le joueur et fédérer le groupe autour de lui.", "q": "BC Roëze-sur-Sarthe (équipe première)", "u": "Réseaux sociaux du club : annonce.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["welcome-back-maxence-0.webp", "Fond"], ["welcome-back-maxence-1.webp", "Portrait"], ["welcome-back-maxence-2.webp", "Lumière & textures"], ["welcome-back-maxence-3.webp", "Sujet & texte"]], "lr": 0.5627}, {"slug": "gameday-1er-match-en-r1", "t": "Gameday — 1er match en R1", "y": "2026", "tech": "Photoshop", "ctx": "Premier match en Régional 1 de l'histoire du BC Roëze. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Marquer l'histoire du club : premier match en Régional 1, une affiche qui doit faire date.", "q": "BC Roëze-sur-Sarthe (équipe première)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["gameday-1er-match-en-r1-0.webp", "Fond"], ["gameday-1er-match-en-r1-1.webp", "Titre"], ["gameday-1er-match-en-r1-2.webp", "Sujet"], ["gameday-1er-match-en-r1-3.webp", "Infos"]], "lr": 0.5627}, {"slug": "bc-roeze-vs-cholet", "t": "BC Roëze vs Cholet", "y": "2026", "tech": "Photoshop", "ctx": "Deuxième match de la saison. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Installer l'identité de match de la nouvelle saison dès le deuxième rendez-vous.", "q": "BC Roëze-sur-Sarthe (équipe première)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "derby-seniors-filles-vs-us-coulaines", "t": "Derby — Séniors filles vs US Coulaines", "y": "2026", "tech": "Photoshop", "ctx": "Derby des séniors filles au gymnase de Coulaines. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Faire monter l'enjeu d'un derby : rivalité locale, déplacement à Coulaines, mobilisation des supporters.", "q": "BC Roëze-sur-Sarthe (séniors filles)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["derby-seniors-filles-vs-us-coulaines-0.webp", "Fond"], ["derby-seniors-filles-vs-us-coulaines-1.webp", "Lumière & textures"], ["derby-seniors-filles-vs-us-coulaines-2.webp", "Sujet & texte"], ["derby-seniors-filles-vs-us-coulaines-3.webp", "Texte & effets"]], "lr": 0.5627}, {"slug": "gameday-derby-bcr-vs-jalt", "t": "Gameday Derby — BCR vs JALT", "y": "2026", "tech": "Photoshop", "ctx": "Derby face à la JALT, 15 novembre. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Le derby de l'année : assumer la rivalité avec la JALT et donner envie d'être dans la salle le 15 novembre.", "q": "BC Roëze-sur-Sarthe (équipe première)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["gameday-derby-bcr-vs-jalt-0.webp", "Fond"], ["gameday-derby-bcr-vs-jalt-1.webp", "Lumière & textures"], ["gameday-derby-bcr-vs-jalt-2.webp", "Texte & infos"], ["gameday-derby-bcr-vs-jalt-3.webp", "Sujet"]], "lr": 0.5627}, {"slug": "playoff-mode-activated-hermine-de-nantes-vs-ada-blois", "t": "Playoff Mode Activated — Hermine de Nantes vs ADA Blois", "y": "2026", "tech": "Photoshop", "ctx": "Quart de finale des playoffs d'Élite 2 contre l'ADA Blois, dimanche 24 mai. Projet réalisé en cours, dans la continuité de ma saison passée dans les coulisses du club.", "sub": "Championnat de France", "salle": "Championnat de France", "cat": "clubs", "st": "Personnelle", "r": 0.75, "b": "Annoncer le quart de finale des playoffs contre l'ADA Blois en respectant l'identité de l'Hermine (couleurs, partenaires, joueurs) tout en y mettant ma patte.", "q": "Projet de cours à Audencia SciencesCom, autour de l'Hermine de Nantes (Élite 2), club où j'ai travaillé la saison dernière.", "u": "Exercice : annoncer le quart de finale contre l'ADA Blois dans l'identité existante du club.", "res": "Garder ma patte tout en respectant une identité existante : couleurs, partenaires, joueurs.", "L": [["playoff-mode-activated-hermine-de-nantes-vs-ada-blois-0.webp", "Fond"], ["playoff-mode-activated-hermine-de-nantes-vs-ada-blois-1.webp", "Lumière & textures"], ["playoff-mode-activated-hermine-de-nantes-vs-ada-blois-2.webp", "Sujet & texte"], ["playoff-mode-activated-hermine-de-nantes-vs-ada-blois-3.webp", "Premier plan"]], "lr": 0.75}, {"slug": "le-mans-sarthe-basket-quart-de-finale-game-1", "t": "Le Mans Sarthe Basket — Quart de finale, game 1", "y": "2026", "tech": "Photoshop", "ctx": "Quart de finale des playoffs de Betclic Élite, game 1, 25 mai. Création personnelle publiée sur @fl0w_design_.", "sub": "Championnat de France", "salle": "Championnat de France", "cat": "creations", "st": "Personnelle", "r": 0.5625, "b": "Lancer la série de playoffs du MSB : une affiche de game 1 qui annonce la bataille du quart de finale de Betclic Élite.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["le-mans-sarthe-basket-quart-de-finale-game-1-0.webp", "Fond"], ["le-mans-sarthe-basket-quart-de-finale-game-1-1.webp", "Texture & infos"], ["le-mans-sarthe-basket-quart-de-finale-game-1-2.webp", "Sujet"], ["le-mans-sarthe-basket-quart-de-finale-game-1-3.webp", "Photos & logos"]], "lr": 0.5627}, {"slug": "elie-okobo-mvp", "t": "Okobo MVP", "y": "2026", "tech": "Photoshop", "ctx": "Hommage au titre de MVP d'Élie Okobo avec l'AS Monaco. Création personnelle publiée sur @fl0w_design_.", "sub": "Championnat de France", "salle": "Championnat de France", "cat": "creations", "st": "Personnelle", "r": 0.5625, "b": "Rendre hommage au titre de MVP d'Élie Okobo : une image de couronnement, à la hauteur de sa saison avec Monaco.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["elie-okobo-mvp-0.webp", "Fond"], ["elie-okobo-mvp-1.webp", "Lumière & textures"], ["elie-okobo-mvp-2.webp", "Portrait"], ["elie-okobo-mvp-3.webp", "Sujet & lumières"]], "lr": 0.5627}, {"slug": "nba-berlin-game-magic-vs-grizzlies", "t": "NBA Berlin Game — Magic vs Grizzlies", "y": "2026", "tech": "Photoshop", "ctx": "Match NBA à l'Uber Arena de Berlin, 15 janvier : les joueurs dominent la ville la nuit.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Faire exister la NBA en Europe : les joueurs dominent Berlin la nuit, pour que la ville soit aussi star que le match.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "nba-london-game-magic-vs-grizzlies", "t": "NBA London Game — Magic vs Grizzlies", "y": "2026", "tech": "Photoshop", "ctx": "Match NBA à l'O2 Arena de Londres, 18 janvier : les joueurs au-dessus de la Tamise au coucher du soleil.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Même série, autre ville : les joueurs au-dessus de la Tamise au coucher du soleil, l'identité de Londres au service du match.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "dpoy-victor-wembanyama", "t": "DPOY — Victor Wembanyama", "y": "2026", "tech": "Photoshop", "ctx": "Hommage au trophée de Défenseur de l'année de Victor Wembanyama (San Antonio Spurs).", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Célébrer le trophée de Défenseur de l'année de Victor Wembanyama : faire ressentir l'envergure et l'impact défensif.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "they-are-back-tatum-brown", "t": "They Are Back — Tatum & Brown", "y": "2026", "tech": "Photoshop", "ctx": "Le retour de Jayson Tatum et Jaylen Brown (Boston Celtics) en playoffs.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Le retour de Tatum et Brown en playoffs : une affiche de retrouvailles, entre héritage des Celtics et tension des playoffs.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["they-are-back-tatum-brown-0.webp", "Fond"], ["they-are-back-tatum-brown-1.webp", "Décor"], ["they-are-back-tatum-brown-2.webp", "Lumière & textures"], ["they-are-back-tatum-brown-3.webp", "Sujet & texte"]], "lr": 0.75}, {"slug": "conference-finals-spurs-vs-thunder", "t": "Conference Finals — Spurs vs Thunder", "y": "2026", "tech": "Photoshop", "ctx": "Finale de conférence Ouest, game 1, 19 mai.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Poser le duel Spurs–Thunder avant le game 1 : deux franchises, une seule place en finale.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["conference-finals-spurs-vs-thunder-0.webp", "Fond"], ["conference-finals-spurs-vs-thunder-1.webp", "Sujet"], ["conference-finals-spurs-vs-thunder-2.webp", "Lumière & textures"], ["conference-finals-spurs-vs-thunder-3.webp", "Titre"]], "lr": 0.75}, {"slug": "uconn-has-a-new-hero-braylon-mullins", "t": "UConn Has a New Hero — Braylon Mullins", "y": "2026", "tech": "Photoshop", "ctx": "Braylon Mullins, nouveau héros de UConn pendant la March Madness.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.5625, "b": "Raconter la naissance d'un héros de March Madness : Braylon Mullins au centre, l'émotion du tournoi universitaire.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "duel-of-the-game-uconn-vs-illinois", "t": "Duel of the Game — UConn vs Illinois", "y": "2026", "tech": "Photoshop", "ctx": "Final Four NCAA : duel Braylon Mullins vs Keaton Wagler.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Final Four : transformer le match en duel de joueurs, Mullins contre Wagler, pour donner un récit au match.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "merci-les-bleues", "t": "Merci les Bleues", "y": "2026", "tech": "Photoshop", "ctx": "Hommage à l'équipe de France féminine, vice-championne du monde.", "sub": "Matchs internationaux", "salle": "Matchs internationaux", "cat": "creations", "st": "Personnelle", "r": 0.8, "b": "Dire merci après une médaille d'argent : célébrer le parcours des Bleues plutôt que la défaite en finale.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["merci-les-bleues-0.webp", "Fond"], ["merci-les-bleues-1.webp", "Décor"], ["merci-les-bleues-2.webp", "Titre"], ["merci-les-bleues-3.webp", "Sujet & texte"]], "lr": 0.8}, {"slug": "bastien-grasshoff-equipe-de-france-u20", "t": "Bastien Grasshoff — Équipe de France U20", "y": "2026", "tech": "Photoshop", "ctx": "Bastien Grasshoff sous le maillot de l'équipe de France U20, EuroBasket U20.", "sub": "Matchs internationaux", "salle": "Matchs internationaux", "cat": "creations", "st": "Personnelle", "r": 0.5625, "b": "Mettre en lumière un jeune talent sous le maillot bleu à l'EuroBasket U20.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["bastien-grasshoff-equipe-de-france-u20-0.webp", "Fond"], ["bastien-grasshoff-equipe-de-france-u20-1.webp", "Décor"], ["bastien-grasshoff-equipe-de-france-u20-2.webp", "Sujet"], ["bastien-grasshoff-equipe-de-france-u20-3.webp", "Lumière & textures"]], "lr": 0.5627}, {"slug": "france-2031", "t": "France 2031", "y": "2026", "tech": "Photoshop", "ctx": "Victor Wembanyama géant sur la tour Eiffel, avec le trophée de la Coupe du monde FIBA.", "sub": "Matchs internationaux", "salle": "Matchs internationaux", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Projeter le basket français vers la Coupe du monde : Wembanyama géant sur la tour Eiffel, le trophée en ligne de mire.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "japan-2030", "t": "Japan 2030", "y": "2026", "tech": "Photoshop", "ctx": "La Coupe du monde féminine FIBA 2030 imaginée dans un paysage japonais.", "sub": "Matchs internationaux", "salle": "Matchs internationaux", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Imaginer la Coupe du monde féminine 2030 au Japon : mêler l'univers japonais et l'énergie du basket.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "on-est-en-ligue-1-le-mans-fc", "t": "On est en Ligue 1 — Le Mans FC", "y": "2026", "tech": "Photoshop", "ctx": "La montée du Mans FC en Ligue 1, supporters devant le stade Marie-Marvingt.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.7465, "b": "Fêter la montée du Mans FC en Ligue 1 du point de vue des supporters, devant le stade Marie-Marvingt.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["on-est-en-ligue-1-le-mans-fc-0.webp", "Photo"], ["on-est-en-ligue-1-le-mans-fc-1.webp", "Titre"], ["on-est-en-ligue-1-le-mans-fc-2.webp", "Retouches"]], "lr": 0.7464}, {"slug": "the-revenge-real-madrid-vs-bayern-munich", "t": "The Revenge — Real Madrid vs Bayern Munich", "y": "2026", "tech": "Photoshop", "ctx": "Match retour de Ligue des champions, mercredi 14 avril.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.75, "b": "Raconter une revanche : le match retour Real–Bayern comme un nouveau chapitre d'une rivalité européenne.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["the-revenge-real-madrid-vs-bayern-munich-0.webp", "Fond"], ["the-revenge-real-madrid-vs-bayern-munich-1.webp", "Texte & infos"], ["the-revenge-real-madrid-vs-bayern-munich-2.webp", "Sujet"], ["the-revenge-real-madrid-vs-bayern-munich-3.webp", "Lumière & textures"]], "lr": 0.75}, {"slug": "atletico-vs-arsenal", "t": "Atlético vs Arsenal", "y": "2026", "tech": "Photoshop", "ctx": "Demi-finale de Ligue des champions : le bus d'Arsenal s'invite sur la pelouse.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.75, "b": "Raconter une demi-finale par un détail : le bus d'Arsenal qui s'invite sur la pelouse.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "finalists-saka-the-new-hero", "t": "Finalists — Saka, the New Hero", "y": "2026", "tech": "Photoshop", "ctx": "Arsenal en finale de Ligue des champions : Bukayo Saka en détective lisant la nouvelle au café.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.75, "b": "Annoncer la finale d'Arsenal avec un récit : Saka en détective qui découvre la nouvelle au café.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["finalists-saka-the-new-hero-0.webp", "Photo"], ["finalists-saka-the-new-hero-1.webp", "Étalonnage"], ["finalists-saka-the-new-hero-2.webp", "Titre"], ["finalists-saka-the-new-hero-3.webp", "Texte & effets"]], "lr": 0.75}, {"slug": "make-history-ousmane-dembele", "t": "Make History — Ousmane Dembélé", "y": "2026", "tech": "Photoshop", "ctx": "Ousmane Dembélé (PSG) en chevalier, au-dessus de ses adversaires.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.75, "b": "Faire de Dembélé un chevalier au-dessus de ses adversaires : une image épique pour un moment historique avec le PSG.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["make-history-ousmane-dembele-0.webp", "Décor"], ["make-history-ousmane-dembele-1.webp", "Lumière & textures"], ["make-history-ousmane-dembele-2.webp", "Titre"], ["make-history-ousmane-dembele-3.webp", "Sujet"]], "lr": 0.75}, {"slug": "show-them-michael-olise", "t": "Show Them — Michael Olise", "y": "2026", "tech": "Photoshop", "ctx": "Un enfant en maillot Olise regarde son idole du Bayern à la télé.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.8003, "b": "Parler de transmission : un enfant en maillot Olise regarde son idole à la télé, le joueur vu par ses fans.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "ballon-d-or-harry-kane", "t": "Ballon d'Or — Harry Kane", "y": "2026", "tech": "Photoshop", "ctx": "Série « Men's Ballon d'Or Nominees » : Harry Kane (Bayern) et ses statistiques.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Série des nommés au Ballon d'Or : un format commun qui met les stats en avant, avec Harry Kane comme première carte.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "ballon-d-or-kylian-mbappe", "t": "Ballon d'Or — Kylian Mbappé", "y": "2026", "tech": "Photoshop", "ctx": "Série « Men's Ballon d'Or Nominees » : Kylian Mbappé (Real Madrid).", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Même série, même grille : Kylian Mbappé avec sa propre personnalité.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "ballon-d-or-ousmane-dembele", "t": "Ballon d'Or — Ousmane Dembélé", "y": "2026", "tech": "Photoshop", "ctx": "Série « Men's Ballon d'Or Nominees » : Ousmane Dembélé (PSG).", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Clore la série avec Ousmane Dembélé : la cohérence de série au service du favori.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["ballon-d-or-ousmane-dembele-0.webp", "Fond"], ["ballon-d-or-ousmane-dembele-1.webp", "Infos"], ["ballon-d-or-ousmane-dembele-2.webp", "Sujet"], ["ballon-d-or-ousmane-dembele-3.webp", "Titre"]], "lr": 0.8}, {"slug": "la-naissance-moise-kouame", "t": "La Naissance — Moïse Kouamé", "y": "2026", "tech": "Photoshop", "ctx": "L'éclosion de Moïse Kouamé, jeune espoir du tennis français, sur terre battue. Création personnelle publiée sur @fl0w_design_.", "sub": "Tennis", "salle": "Tennis", "cat": "tennis", "st": "Personnelle", "r": 0.75, "b": "Raconter l'éclosion d'un jeune espoir : Moïse Kouamé sur terre battue, entre promesse et premiers coups d'éclat.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["la-naissance-moise-kouame-0.webp", "Fond"], ["la-naissance-moise-kouame-2.webp", "Filigrane"], ["la-naissance-moise-kouame-3.webp", "Sujet & texte"]], "lr": 0.75}];
+const ITEMS = [{"slug": "journee-de-detection-u15-feminines", "t": "Journée de détection — U15 féminines", "y": "2022", "tech": "Photoshop", "ctx": "Une de mes premières affiches, pour le club de basket de Guécélard : journée de détection de l'équipe régionale U15 féminine. Le visuel a été utilisé par le club dans sa communication.", "sub": "Guécélard", "salle": "Les débuts", "cat": "clubs", "st": "Officielle", "r": 0.707, "b": "Donner envie aux jeunes joueuses de venir se montrer : une affiche claire qui pose le cadre (date, lieu, catégorie) et donne de l'ambition à la détection U15 régionale.", "q": "Club de basket de Guécélard (Sarthe)", "u": "Communication du club : annonce de l'événement.", "res": "Visuel utilisé par le club. Mes premières affiches en conditions réelles, avec retours et ajustements."}, {"slug": "guecelard-vs-mulsanne-demi-finale-coupe-de-la-sarthe", "t": "Guécélard vs Mulsanne — Demi-finale Coupe de la Sarthe", "y": "2022", "tech": "Photoshop", "ctx": "Une de mes premières affiches, pour le club de basket de Guécélard : demi-finale de Coupe de la Sarthe face à Mulsanne. Le visuel a été utilisé par le club dans sa communication.", "sub": "Guécélard", "salle": "Les débuts", "cat": "clubs", "st": "Officielle", "r": 0.707, "b": "Faire monter la pression avant une demi-finale de coupe : mettre en scène le duel Guécélard–Mulsanne et rendre l'info du match lisible en un coup d'œil.", "q": "Club de basket de Guécélard (Sarthe)", "u": "Communication du club : annonce de l'événement.", "res": "Visuel utilisé par le club. Mes premières affiches en conditions réelles, avec retours et ajustements."}, {"slug": "we-are-back-montee-en-regional-2", "t": "We Are Back — Montée en Régional 2", "y": "2025", "tech": "Photoshop", "ctx": "Annonce de la montée des U21 du BC Roëze en Régional 2, mise en scène comme une carte d'embarquement. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Annoncer la montée comme un départ en voyage : la carte d'embarquement transforme une info sportive en événement et lance la saison en Régional 2.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : annonce.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["we-are-back-montee-en-regional-2-0.webp", "Fond"], ["we-are-back-montee-en-regional-2-1.webp", "Photos"], ["we-are-back-montee-en-regional-2-2.webp", "Premier plan"], ["we-are-back-montee-en-regional-2-3.webp", "Lumière & textures"]], "lr": 0.5627}, {"slug": "roeze-vs-nantes-sully", "t": "Roëze vs Nantes Sully", "y": "2026", "tech": "Photoshop", "ctx": "Affiche de match U21 Régional 2, construite comme une grille de photos de l'équipe. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Mettre l'équipe au centre : une grille de photos qui présente le groupe et crée de l'attachement dès les premiers matchs.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["roeze-vs-nantes-sully-0.webp", "Fond"], ["roeze-vs-nantes-sully-1.webp", "Texte & infos"], ["roeze-vs-nantes-sully-2.webp", "Lumière & textures"], ["roeze-vs-nantes-sully-3.webp", "Sujet"]], "lr": 0.5627}, {"slug": "game-day-bcr-vs-chantonnay", "t": "Game Day — BCR vs Chantonnay", "y": "2026", "tech": "Photoshop", "ctx": "Match U21 Régional 2, game 7. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Installer un rendez-vous de match reconnaissable, game après game, avec une hiérarchie qui donne l'essentiel en une seconde : adversaire, date, salle.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "roeze-vs-cholet", "t": "Roëze vs Cholet", "y": "2026", "tech": "Photoshop", "ctx": "Match U21 Régional 2, game 8 : le fauve et le médaillon de Cholet Basket. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Jouer avec l'identité de l'adversaire : le fauve et le médaillon de Cholet Basket donnent du caractère au duel.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["roeze-vs-cholet-0.webp", "Le tigre"], ["roeze-vs-cholet-1.webp", "Le médaillon"], ["roeze-vs-cholet-2.webp", "Les infos"]], "lr": 0.5625}, {"slug": "gameday-bcr-vs-chalonnes", "t": "Gameday — BCR vs Chalonnes", "y": "2026", "tech": "Photoshop", "ctx": "Match U21 Régional 2, game 9, dimanche 5 avril. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Garder la série cohérente tout en renouvelant le visuel pour le game 9 : même marque de match, nouvelle énergie.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "bcr-vs-mansigne", "t": "BCR vs Mansigné", "y": "2026", "tech": "Photoshop", "ctx": "Match des séniors filles, mis en scène comme un lecteur de musique. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Donner aux séniors filles une affiche à leur image : un lecteur de musique, code du quotidien détourné pour annoncer le match.", "q": "BC Roëze-sur-Sarthe (séniors filles)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "roeze-vs-elan-ligerien-playoff-mode-activated", "t": "Roëze vs Élan ligérien — Playoff mode activated", "y": "2026", "tech": "Photoshop", "ctx": "Match U21 Régional 2, game 10, sous forme de playlist. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Faire sentir que la saison bascule : la playlist « Playoff mode activated » prépare les supporters à la dernière ligne droite.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "job-s-not-finished", "t": "Job's Not Finished", "y": "2026", "tech": "Photoshop", "ctx": "Annonce de la qualification des U21 pour les playoffs régionaux, première de l'histoire du club, façon une de journal. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Célébrer une qualification historique sans s'arrêter là : la une de journal donne du poids à l'événement, le titre rappelle que l'objectif reste devant.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : annonce.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["job-s-not-finished-0.webp", "Parquet"], ["job-s-not-finished-1.webp", "Dossier & billets"], ["job-s-not-finished-2.webp", "Journal, ballon & café"], ["job-s-not-finished-3.webp", "Détails & textes"]], "lr": 0.5627}, {"slug": "demi-finale-bcr-vs-jalt", "t": "Demi-finale — BCR vs JALT", "y": "2026", "tech": "Photoshop", "ctx": "Demi-finale des playoffs U21 Régional 2, 24 mai. Saison 2025-2026.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.75, "b": "Monter d'un cran pour une demi-finale : plus de tension et de contraste pour remplir la salle le 24 mai.", "q": "BC Roëze-sur-Sarthe (U21)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["demi-finale-bcr-vs-jalt-0.webp", "Photo"], ["demi-finale-bcr-vs-jalt-1.webp", "Étalonnage"], ["demi-finale-bcr-vs-jalt-2.webp", "Texte & infos"]], "lr": 0.75}, {"slug": "welcome-back-maxence", "t": "Welcome Back Maxence", "y": "2026", "tech": "Photoshop", "ctx": "Annonce du retour d'un joueur au club. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Annoncer un retour au club comme un transfert de pro : valoriser le joueur et fédérer le groupe autour de lui.", "q": "BC Roëze-sur-Sarthe (équipe première)", "u": "Réseaux sociaux du club : annonce.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["welcome-back-maxence-0.webp", "Fond"], ["welcome-back-maxence-1.webp", "Portrait"], ["welcome-back-maxence-2.webp", "Lumière & textures"], ["welcome-back-maxence-3.webp", "Sujet & texte"]], "lr": 0.5627}, {"slug": "gameday-1er-match-en-r1", "t": "Gameday — 1er match en R1", "y": "2026", "tech": "Photoshop", "ctx": "Premier match en Régional 1 de l'histoire du BC Roëze. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Marquer l'histoire du club : premier match en Régional 1, une affiche qui doit faire date.", "q": "BC Roëze-sur-Sarthe (équipe première)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["gameday-1er-match-en-r1-0.webp", "Fond"], ["gameday-1er-match-en-r1-1.webp", "Titre"], ["gameday-1er-match-en-r1-2.webp", "Sujet"], ["gameday-1er-match-en-r1-3.webp", "Infos"]], "lr": 0.5627}, {"slug": "bc-roeze-vs-cholet", "t": "BC Roëze vs Cholet", "y": "2026", "tech": "Photoshop", "ctx": "Deuxième match de la saison. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Installer l'identité de match de la nouvelle saison dès le deuxième rendez-vous.", "q": "BC Roëze-sur-Sarthe (équipe première)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe."}, {"slug": "derby-seniors-filles-vs-us-coulaines", "t": "Derby — Séniors filles vs US Coulaines", "y": "2026", "tech": "Photoshop", "ctx": "Derby des séniors filles au gymnase de Coulaines. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Faire monter l'enjeu d'un derby : rivalité locale, déplacement à Coulaines, mobilisation des supporters.", "q": "BC Roëze-sur-Sarthe (séniors filles)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["derby-seniors-filles-vs-us-coulaines-0.webp", "Fond"], ["derby-seniors-filles-vs-us-coulaines-1.webp", "Lumière & textures"], ["derby-seniors-filles-vs-us-coulaines-2.webp", "Sujet & texte"], ["derby-seniors-filles-vs-us-coulaines-3.webp", "Texte & effets"]], "lr": 0.5627}, {"slug": "gameday-derby-bcr-vs-jalt", "t": "Gameday Derby — BCR vs JALT", "y": "2026", "tech": "Photoshop", "ctx": "Derby face à la JALT, 15 novembre. Saison 2026-2027.", "sub": "BC Roëze", "salle": "Le club", "cat": "clubs", "st": "Officielle", "r": 0.5625, "b": "Le derby de l'année : assumer la rivalité avec la JALT et donner envie d'être dans la salle le 15 novembre.", "q": "BC Roëze-sur-Sarthe (équipe première)", "u": "Réseaux sociaux du club : affiche de match.", "res": "Diffusée par le club sur ses réseaux, pour renforcer la visibilité de l'équipe.", "L": [["gameday-derby-bcr-vs-jalt-0.webp", "Fond"], ["gameday-derby-bcr-vs-jalt-1.webp", "Lumière & textures"], ["gameday-derby-bcr-vs-jalt-2.webp", "Texte & infos"], ["gameday-derby-bcr-vs-jalt-3.webp", "Sujet"]], "lr": 0.5627}, {"slug": "playoff-mode-activated-hermine-de-nantes-vs-ada-blois", "t": "Playoff Mode Activated — Hermine de Nantes vs ADA Blois", "y": "2026", "tech": "Photoshop", "ctx": "Quart de finale des playoffs d'Élite 2 contre l'ADA Blois, dimanche 24 mai. Projet réalisé en cours, dans la continuité de ma saison passée dans les coulisses du club.", "sub": "Championnat de France", "salle": "Championnat de France", "cat": "clubs", "st": "Personnelle", "r": 0.75, "b": "Annoncer le quart de finale des playoffs contre l'ADA Blois en respectant l'identité de l'Hermine (couleurs, partenaires, joueurs) tout en y mettant ma patte.", "q": "Projet de cours à Audencia SciencesCom, autour de l'Hermine de Nantes (Élite 2), club où j'ai travaillé la saison dernière.", "u": "Exercice : annoncer le quart de finale contre l'ADA Blois dans l'identité existante du club.", "res": "Garder ma patte tout en respectant une identité existante : couleurs, partenaires, joueurs.", "L": [["playoff-mode-activated-hermine-de-nantes-vs-ada-blois-0.webp", "Fond"], ["playoff-mode-activated-hermine-de-nantes-vs-ada-blois-1.webp", "Lumière & textures"], ["playoff-mode-activated-hermine-de-nantes-vs-ada-blois-2.webp", "Sujet & texte"], ["playoff-mode-activated-hermine-de-nantes-vs-ada-blois-3.webp", "Premier plan"]], "lr": 0.75}, {"slug": "le-mans-sarthe-basket-quart-de-finale-game-1", "t": "Le Mans Sarthe Basket — Quart de finale, game 1", "y": "2026", "tech": "Photoshop", "ctx": "Quart de finale des playoffs de Betclic Élite, game 1, 25 mai. Création personnelle publiée sur @fl0w_design_.", "sub": "Championnat de France", "salle": "Championnat de France", "cat": "creations", "st": "Personnelle", "r": 0.5625, "b": "Lancer la série de playoffs du MSB : une affiche de game 1 qui annonce la bataille du quart de finale de Betclic Élite.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["le-mans-sarthe-basket-quart-de-finale-game-1-0.webp", "Fond"], ["le-mans-sarthe-basket-quart-de-finale-game-1-1.webp", "Texture & infos"], ["le-mans-sarthe-basket-quart-de-finale-game-1-2.webp", "Sujet"], ["le-mans-sarthe-basket-quart-de-finale-game-1-3.webp", "Photos & logos"]], "lr": 0.5627}, {"slug": "elie-okobo-mvp", "t": "Okobo MVP", "y": "2026", "tech": "Photoshop", "ctx": "Hommage au titre de MVP d'Élie Okobo avec l'AS Monaco. Création personnelle publiée sur @fl0w_design_.", "sub": "Championnat de France", "salle": "Championnat de France", "cat": "creations", "st": "Personnelle", "r": 0.5625, "b": "Rendre hommage au titre de MVP d'Élie Okobo : une image de couronnement, à la hauteur de sa saison avec Monaco.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["elie-okobo-mvp-0.webp", "Fond"], ["elie-okobo-mvp-1.webp", "Lumière & textures"], ["elie-okobo-mvp-2.webp", "Portrait"], ["elie-okobo-mvp-3.webp", "Sujet & lumières"]], "lr": 0.5627}, {"slug": "nba-berlin-game-magic-vs-grizzlies", "t": "NBA Berlin Game — Magic vs Grizzlies", "y": "2026", "tech": "Photoshop", "ctx": "Match NBA à l'Uber Arena de Berlin, 15 janvier : les joueurs dominent la ville la nuit.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Faire exister la NBA en Europe : les joueurs dominent Berlin la nuit, pour que la ville soit aussi star que le match.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["nba-berlin-game-magic-vs-grizzlies-0.webp", "Ville de nuit"], ["nba-berlin-game-magic-vs-grizzlies-1.webp", "Date & lieu"], ["nba-berlin-game-magic-vs-grizzlies-2.webp", "Logos"], ["nba-berlin-game-magic-vs-grizzlies-3.webp", "Joueurs"]], "lr": 0.75}, {"slug": "nba-london-game-magic-vs-grizzlies", "t": "NBA London Game — Magic vs Grizzlies", "y": "2026", "tech": "Photoshop", "ctx": "Match NBA à l'O2 Arena de Londres, 18 janvier : les joueurs au-dessus de la Tamise au coucher du soleil.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Même série, autre ville : les joueurs au-dessus de la Tamise au coucher du soleil, l'identité de Londres au service du match.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["nba-london-game-magic-vs-grizzlies-0.webp", "Ville & ciel"], ["nba-london-game-magic-vs-grizzlies-1.webp", "Joueurs"], ["nba-london-game-magic-vs-grizzlies-2.webp", "Logo"]], "lr": 0.75}, {"slug": "dpoy-victor-wembanyama", "t": "DPOY — Victor Wembanyama", "y": "2026", "tech": "Photoshop", "ctx": "Hommage au trophée de Défenseur de l'année de Victor Wembanyama (San Antonio Spurs).", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Célébrer le trophée de Défenseur de l'année de Victor Wembanyama : faire ressentir l'envergure et l'impact défensif.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "they-are-back-tatum-brown", "t": "They Are Back — Tatum & Brown", "y": "2026", "tech": "Photoshop", "ctx": "Le retour de Jayson Tatum et Jaylen Brown (Boston Celtics) en playoffs.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Le retour de Tatum et Brown en playoffs : une affiche de retrouvailles, entre héritage des Celtics et tension des playoffs.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["they-are-back-tatum-brown-0.webp", "Fond"], ["they-are-back-tatum-brown-1.webp", "Décor"], ["they-are-back-tatum-brown-2.webp", "Lumière & textures"], ["they-are-back-tatum-brown-3.webp", "Sujet & texte"]], "lr": 0.75}, {"slug": "conference-finals-spurs-vs-thunder", "t": "Conference Finals — Spurs vs Thunder", "y": "2026", "tech": "Photoshop", "ctx": "Finale de conférence Ouest, game 1, 19 mai.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Poser le duel Spurs–Thunder avant le game 1 : deux franchises, une seule place en finale.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["conference-finals-spurs-vs-thunder-0.webp", "Fond"], ["conference-finals-spurs-vs-thunder-1.webp", "Sujet"], ["conference-finals-spurs-vs-thunder-2.webp", "Lumière & textures"], ["conference-finals-spurs-vs-thunder-3.webp", "Titre"]], "lr": 0.75, "v": [["img/f/conference-finals-spurs-vs-thunder.webp", "Version retenue", 0.75], ["img/v/conference-finals-spurs-vs-thunder-couleur.webp", "Piste couleur", 0.75], ["img/v/conference-finals-spurs-vs-thunder-nb.webp", "Piste noir & blanc", 0.75]], "vk": "Pistes de travail", "vh": "Les versions écartées", "vt": "Avant d'arrêter la version finale, j'ai testé l'affiche tout en couleur, puis entièrement en noir et blanc. Clique sur une version pour l'ouvrir en grand."}, {"slug": "uconn-has-a-new-hero-braylon-mullins", "t": "UConn Has a New Hero — Braylon Mullins", "y": "2026", "tech": "Photoshop", "ctx": "Braylon Mullins, nouveau héros de UConn pendant la March Madness.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.5625, "b": "Raconter la naissance d'un héros de March Madness : Braylon Mullins au centre, l'émotion du tournoi universitaire.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "duel-of-the-game-uconn-vs-illinois", "t": "Duel of the Game — UConn vs Illinois", "y": "2026", "tech": "Photoshop", "ctx": "Final Four NCAA : duel Braylon Mullins vs Keaton Wagler.", "sub": "NBA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Final Four : transformer le match en duel de joueurs, Mullins contre Wagler, pour donner un récit au match.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "michigan-champions", "t": "Champions — Michigan", "y": "2026", "tech": "Photoshop", "ctx": "Le titre NCAA de Michigan : l'équipe qui exulte devant ses supporters, sous un « Champions » doré.", "sub": "NCAA", "salle": "NBA", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Célébrer le titre de Michigan avec toute l'équipe à l'image, la foule jaune en arrière-plan et un « Champions » doré qui claque.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["michigan-champions-0.webp", "La foule"], ["michigan-champions-1.webp", "Les joueurs"], ["michigan-champions-2.webp", "Lumières & confettis"], ["michigan-champions-3.webp", "Le titre"]], "lr": 0.75}, {"slug": "merci-les-bleues", "t": "Merci les Bleues", "y": "2026", "tech": "Photoshop", "ctx": "Hommage à l'équipe de France féminine, vice-championne du monde.", "sub": "Matchs internationaux", "salle": "Matchs internationaux", "cat": "creations", "st": "Personnelle", "r": 0.8, "b": "Dire merci après une médaille d'argent : célébrer le parcours des Bleues plutôt que la défaite en finale.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["merci-les-bleues-0.webp", "Fond"], ["merci-les-bleues-1.webp", "Décor"], ["merci-les-bleues-2.webp", "Titre"], ["merci-les-bleues-3.webp", "Sujet & texte"]], "lr": 0.8}, {"slug": "bastien-grasshoff-equipe-de-france-u20", "t": "Bastien Grasshoff — Équipe de France U20", "y": "2026", "tech": "Photoshop", "ctx": "Bastien Grasshoff sous le maillot de l'équipe de France U20, EuroBasket U20.", "sub": "Matchs internationaux", "salle": "Matchs internationaux", "cat": "creations", "st": "Personnelle", "r": 0.5625, "b": "Mettre en lumière un jeune talent sous le maillot bleu à l'EuroBasket U20.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["bastien-grasshoff-equipe-de-france-u20-0.webp", "Fond"], ["bastien-grasshoff-equipe-de-france-u20-1.webp", "Décor"], ["bastien-grasshoff-equipe-de-france-u20-2.webp", "Sujet"], ["bastien-grasshoff-equipe-de-france-u20-3.webp", "Lumière & textures"]], "lr": 0.5627}, {"slug": "france-2031", "t": "France 2031", "y": "2026", "tech": "Photoshop", "ctx": "Victor Wembanyama géant sur la tour Eiffel, avec le trophée de la Coupe du monde FIBA.", "sub": "Matchs internationaux", "salle": "Matchs internationaux", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Projeter le basket français vers la Coupe du monde : Wembanyama géant sur la tour Eiffel, le trophée en ligne de mire.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["france-2031-0.webp", "Ciel & soleil"], ["france-2031-1.webp", "Ville"], ["france-2031-2.webp", "Tour Eiffel"], ["france-2031-3.webp", "Trophée"], ["france-2031-4.webp", "Wemby"]], "lr": 0.75}, {"slug": "japan-2030", "t": "Japan 2030", "y": "2026", "tech": "Photoshop", "ctx": "La Coupe du monde féminine FIBA 2030 imaginée dans un paysage japonais.", "sub": "Matchs internationaux", "salle": "Matchs internationaux", "cat": "creations", "st": "Personnelle", "r": 0.75, "b": "Imaginer la Coupe du monde féminine 2030 au Japon : mêler l'univers japonais et l'énergie du basket.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["japan-2030-0.webp", "Montagnes & cerisiers"], ["japan-2030-1.webp", "Trophée"], ["japan-2030-2.webp", "Joueuse"], ["japan-2030-3.webp", "Logo & lumière"]], "lr": 0.75}, {"slug": "on-est-en-ligue-1-le-mans-fc", "t": "On est en Ligue 1 — Le Mans FC", "y": "2026", "tech": "Photoshop", "ctx": "La montée du Mans FC en Ligue 1, supporters devant le stade Marie-Marvingt.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.7465, "b": "Fêter la montée du Mans FC en Ligue 1 du point de vue des supporters, devant le stade Marie-Marvingt.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["on-est-en-ligue-1-le-mans-fc-0.webp", "Photo"], ["on-est-en-ligue-1-le-mans-fc-1.webp", "Titre"], ["on-est-en-ligue-1-le-mans-fc-2.webp", "Retouches"]], "lr": 0.7464}, {"slug": "the-revenge-real-madrid-vs-bayern-munich", "t": "The Revenge — Real Madrid vs Bayern Munich", "y": "2026", "tech": "Photoshop", "ctx": "Match retour de Ligue des champions, mercredi 14 avril.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.75, "b": "Raconter une revanche : le match retour Real–Bayern comme un nouveau chapitre d'une rivalité européenne.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["the-revenge-real-madrid-vs-bayern-munich-0.webp", "Fond"], ["the-revenge-real-madrid-vs-bayern-munich-1.webp", "Texte & infos"], ["the-revenge-real-madrid-vs-bayern-munich-2.webp", "Sujet"], ["the-revenge-real-madrid-vs-bayern-munich-3.webp", "Lumière & textures"]], "lr": 0.75}, {"slug": "atletico-vs-arsenal", "t": "Atlético vs Arsenal", "y": "2026", "tech": "Photoshop", "ctx": "Demi-finale de Ligue des champions : le bus d'Arsenal s'invite sur la pelouse.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.75, "b": "Raconter une demi-finale par un détail : le bus d'Arsenal qui s'invite sur la pelouse.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "finalists-saka-the-new-hero", "t": "Finalists — Saka, the New Hero", "y": "2026", "tech": "Photoshop", "ctx": "Arsenal en finale de Ligue des champions : Bukayo Saka en détective lisant la nouvelle au café.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.75, "b": "Annoncer la finale d'Arsenal avec un récit : Saka en détective qui découvre la nouvelle au café.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["finalists-saka-the-new-hero-0.webp", "Photo"], ["finalists-saka-the-new-hero-1.webp", "Étalonnage"], ["finalists-saka-the-new-hero-2.webp", "Titre"], ["finalists-saka-the-new-hero-3.webp", "Texte & effets"]], "lr": 0.75}, {"slug": "make-history-ousmane-dembele", "t": "Make History — Ousmane Dembélé", "y": "2026", "tech": "Photoshop", "ctx": "Ousmane Dembélé (PSG) en chevalier, au-dessus de ses adversaires.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.75, "b": "Faire de Dembélé un chevalier au-dessus de ses adversaires : une image épique pour un moment historique avec le PSG.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["make-history-ousmane-dembele-0.webp", "Décor"], ["make-history-ousmane-dembele-1.webp", "Lumière & textures"], ["make-history-ousmane-dembele-2.webp", "Titre"], ["make-history-ousmane-dembele-3.webp", "Sujet"]], "lr": 0.75}, {"slug": "show-them-michael-olise", "t": "Show Them — Michael Olise", "y": "2026", "tech": "Photoshop", "ctx": "Un enfant en maillot Olise regarde son idole du Bayern à la télé.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.8003, "b": "Parler de transmission : un enfant en maillot Olise regarde son idole à la télé, le joueur vu par ses fans.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "ballon-d-or-harry-kane", "t": "Ballon d'Or — Harry Kane", "y": "2026", "tech": "Photoshop", "ctx": "Série « Men's Ballon d'Or Nominees » : Harry Kane (Bayern) et ses statistiques.", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Série des nommés au Ballon d'Or : un format commun qui met les stats en avant, avec Harry Kane comme première carte.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "ballon-d-or-kylian-mbappe", "t": "Ballon d'Or — Kylian Mbappé", "y": "2026", "tech": "Photoshop", "ctx": "Série « Men's Ballon d'Or Nominees » : Kylian Mbappé (Real Madrid).", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Même série, même grille : Kylian Mbappé avec sa propre personnalité.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_."}, {"slug": "ballon-d-or-ousmane-dembele", "t": "Ballon d'Or — Ousmane Dembélé", "y": "2026", "tech": "Photoshop", "ctx": "Série « Men's Ballon d'Or Nominees » : Ousmane Dembélé (PSG).", "sub": "Football", "salle": "Football", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Clore la série avec Ousmane Dembélé : la cohérence de série au service du favori.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["ballon-d-or-ousmane-dembele-0.webp", "Fond"], ["ballon-d-or-ousmane-dembele-1.webp", "Infos"], ["ballon-d-or-ousmane-dembele-2.webp", "Sujet"], ["ballon-d-or-ousmane-dembele-3.webp", "Titre"]], "lr": 0.8}, {"slug": "as-burdigala-matchday", "t": "Matchday — AS Burdigala", "y": "2026", "tech": "Photoshop", "ctx": "Affiche de jour de match contre le FC Saverien, avec la Place de la Bourse et le Miroir d'eau de Bordeaux en décor.", "sub": "AS Burdigala vs FC Saverien", "salle": "AS Burdigala", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Annoncer le match contre le FC Saverien en installant l'identité du club : bordeaux et rose, aile chromée de l'écusson, monuments de Bordeaux.", "q": "AS Burdigala, club de football fictif créé avec Louis Polaert (identité, maillots, communication)", "u": "Réseaux sociaux du club : série de visuels de match et d'annonces dans une même charte.", "res": "Une identité complète et cohérente d'un visuel à l'autre.", "L": [["as-burdigala-matchday-0.webp", "Fond"], ["as-burdigala-matchday-1.webp", "Dégradé bordeaux"], ["as-burdigala-matchday-2.webp", "Titre, logos & motif"], ["as-burdigala-matchday-3.webp", "Joueurs, aile & Bordeaux"]], "lr": 0.8}, {"slug": "as-burdigala-xi-de-depart", "t": "XI de départ — Burdigala", "y": "2026", "tech": "Photoshop", "ctx": "Composition d'équipe avant le match contre le FC Saverien : onze joueurs dans des écussons, sur un fond bordeaux et rose.", "sub": "Composition d'équipe", "salle": "AS Burdigala", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Présenter la composition avant le match contre le FC Saverien : onze joueurs dans des écussons roses, gothique et bordeaux.", "q": "AS Burdigala, club de football fictif créé avec Louis Polaert (identité, maillots, communication)", "u": "Réseaux sociaux du club : série de visuels de match et d'annonces dans une même charte.", "res": "Une identité complète et cohérente d'un visuel à l'autre.", "L": [["as-burdigala-xi-de-depart-0.webp", "Fond rose"], ["as-burdigala-xi-de-depart-1.webp", "Lettres gothiques"], ["as-burdigala-xi-de-depart-2.webp", "Dégradé"], ["as-burdigala-xi-de-depart-3.webp", "Joueurs & titre"]], "lr": 0.8}, {"slug": "as-burdigala-score-fin-de-match", "t": "Fin de match — AS Burdigala", "y": "2026", "tech": "Photoshop", "ctx": "Score final de la victoire 1-0 contre le FC Saverien, but de Faezine à la 67e minute.", "sub": "1-0 contre le FC Saverien", "salle": "AS Burdigala", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Donner le score final juste après le coup de sifflet, avec l'émotion du but en photo et la typographie gothique du club.", "q": "AS Burdigala, club de football fictif créé avec Louis Polaert (identité, maillots, communication)", "u": "Réseaux sociaux du club : série de visuels de match et d'annonces dans une même charte.", "res": "Une identité complète et cohérente d'un visuel à l'autre.", "L": [["as-burdigala-score-fin-de-match-0.webp", "Fond"], ["as-burdigala-score-fin-de-match-1.webp", "Photo du match"], ["as-burdigala-score-fin-de-match-2.webp", "Tribune & motif"], ["as-burdigala-score-fin-de-match-3.webp", "Score & texture"]], "lr": 0.8}, {"slug": "as-burdigala-joueur-du-mois", "t": "Joueur du mois — Mathis Faezine", "y": "2026", "tech": "Photoshop", "ctx": "Visuel « Joueur du mois » de l'attaquant Mathis Faezine, dans un écusson aux couleurs du club.", "sub": "AS Burdigala", "salle": "AS Burdigala", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Mettre en avant le joueur du mois dans un écusson-trophée, avec un rappel de sa célébration et du trophée de la ligue.", "q": "AS Burdigala, club de football fictif créé avec Louis Polaert (identité, maillots, communication)", "u": "Réseaux sociaux du club : série de visuels de match et d'annonces dans une même charte.", "res": "Une identité complète et cohérente d'un visuel à l'autre.", "L": [["as-burdigala-joueur-du-mois-0.webp", "Fond"], ["as-burdigala-joueur-du-mois-1.webp", "Texture rose"], ["as-burdigala-joueur-du-mois-2.webp", "Fond de l'écusson"], ["as-burdigala-joueur-du-mois-3.webp", "Joueur, écusson & titre"]], "lr": 0.8}, {"slug": "as-burdigala-welcome-williams-goss", "t": "Welcome — Williams Goss", "y": "2026", "tech": "Photoshop", "ctx": "Annonce de l'arrivée du défenseur Williams Goss, avec le maillot extérieur rose du club.", "sub": "Annonce de transfert", "salle": "AS Burdigala", "cat": "football", "st": "Personnelle", "r": 0.8, "b": "Annoncer une recrue sur le maillot extérieur rose, avec le « Welcome » en gothique et la fiche du joueur.", "q": "AS Burdigala, club de football fictif créé avec Louis Polaert (identité, maillots, communication)", "u": "Réseaux sociaux du club : série de visuels de match et d'annonces dans une même charte.", "res": "Une identité complète et cohérente d'un visuel à l'autre.", "L": [["as-burdigala-welcome-williams-goss-0.webp", "Fond rose"], ["as-burdigala-welcome-williams-goss-1.webp", "Motif gothique"], ["as-burdigala-welcome-williams-goss-2.webp", "Joueur"], ["as-burdigala-welcome-williams-goss-3.webp", "Welcome & fiche"]], "lr": 0.8}, {"slug": "la-naissance-moise-kouame", "t": "La Naissance — Moïse Kouamé", "y": "2026", "tech": "Photoshop", "ctx": "L'éclosion de Moïse Kouamé, jeune espoir du tennis français, sur terre battue. Création personnelle publiée sur @fl0w_design_.", "sub": "Tennis", "salle": "Tennis", "cat": "tennis", "st": "Personnelle", "r": 0.75, "b": "Raconter l'éclosion d'un jeune espoir : Moïse Kouamé sur terre battue, entre promesse et premiers coups d'éclat.", "q": "Création personnelle, compte Instagram @fl0w_design_", "u": "Publication Instagram pour accompagner l'actualité sportive du moment.", "res": "Publiée sur @fl0w_design_.", "L": [["la-naissance-moise-kouame-0.webp", "Fond"], ["la-naissance-moise-kouame-2.webp", "Filigrane"], ["la-naissance-moise-kouame-3.webp", "Sujet & texte"]], "lr": 0.75}];
 const START = 16;
 const CATS = [['all','Tout'],['clubs','Clubs'],['creations','Créations'],['football','Football'],['tennis','Tennis']];
-const RACK = [['Les débuts','Guécélard','tank'],['Le club','BC Roëze','tank'],['Championnat de France','Élite & Betclic Élite','tank'],['NBA','NBA & NCAA','tank'],['Matchs internationaux','Équipes de France','tank'],['Football','Football','shirt'],['Tennis','Tennis','polo']];
+const RACK = [['Les débuts','Guécélard','tank'],['Le club','BC Roëze','tank'],['Championnat de France','Élite & Betclic Élite','tank'],['NBA','NBA & NCAA','tank'],['Matchs internationaux','Équipes de France','tank'],['Football','Football','shirt'],['AS Burdigala','AS Burdigala','shirt'],['Tennis','Tennis','polo']];
 const SPORT = it => it.cat==='football' ? 'football' : it.cat==='tennis' ? 'tennis' : 'basket';
 const SPORT_FR = {basket:'Basket',football:'Football',tennis:'Tennis'};
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], pad = n => String(n).padStart(2,'0');
@@ -594,12 +797,13 @@ const PROJECTS = [
   {name:'NBA Global Games', sub:'Berlin & Londres · Magic vs Grizzlies', s:['nba-berlin-game-magic-vs-grizzlies','nba-london-game-magic-vs-grizzlies']},
   {name:'Spurs', sub:'NBA', s:['dpoy-victor-wembanyama','conference-finals-spurs-vs-thunder']},
   {name:'Boston Celtics', sub:'NBA', s:['they-are-back-tatum-brown']},
-  {name:'UConn', sub:'NCAA', s:['uconn-has-a-new-hero-braylon-mullins','duel-of-the-game-uconn-vs-illinois']},
+  {name:'NCAA', sub:'Basket universitaire', s:['uconn-has-a-new-hero-braylon-mullins','duel-of-the-game-uconn-vs-illinois','michigan-champions']},
   {name:'Équipe de France', sub:'Matchs internationaux', s:['merci-les-bleues','bastien-grasshoff-equipe-de-france-u20']},
   {name:'France 2031 · Japan 2030', sub:'Matchs internationaux', s:['france-2031','japan-2030']},
   {name:'Ligue des champions', sub:'Football', s:['the-revenge-real-madrid-vs-bayern-munich','atletico-vs-arsenal','finalists-saka-the-new-hero','make-history-ousmane-dembele']},
   {name:"Ballon d'Or", sub:'Football', s:['ballon-d-or-harry-kane','ballon-d-or-kylian-mbappe','ballon-d-or-ousmane-dembele']},
   {name:'Le Mans FC', sub:'Football', s:['on-est-en-ligue-1-le-mans-fc']},
+  {name:'AS Burdigala', sub:'Club fictif créé avec Louis Polaert', s:['as-burdigala-matchday','as-burdigala-xi-de-depart','as-burdigala-score-fin-de-match','as-burdigala-joueur-du-mois','as-burdigala-welcome-williams-goss']},
   {name:'Tennis', sub:'Moïse Kouamé', s:['la-naissance-moise-kouame']},
 ];
 PROJECTS.forEach(g => {
@@ -607,7 +811,7 @@ PROJECTS.forEach(g => {
   g.idx = plates.length;
   const h = Math.round(W / 0.5625), el = document.createElement('div');
   el.className = 'plate div'; el.style.width = W+'px'; el.style.height = h+'px'; el.style.marginLeft = (-W/2)+'px';
-  el.innerHTML = `<div class="face"><img class="fr" src="img/t/${ITEMS[g.items[0]].slug}.webp" alt=""><div class="dn"><span>Projet</span><b style="${g.name.length > 12 ? "font-size:34px" : ""}">${g.name}</b><i>${g.items.length} affiche${g.items.length > 1 ? 's' : ''}</i></div></div><div class="edge"></div>`;
+  el.innerHTML = `<div class="face"><img class="fr" src="img/t/${ITEMS[g.items[0]].slug}.webp" alt=""><div class="dn"><span>Projet</span><b style="${g.name.length > 10 ? "font-size:34px" : ""}">${g.name}</b><i>${g.items.length} affiche${g.items.length > 1 ? 's' : ''}</i></div></div><div class="edge"></div>`;
   el.addEventListener('click', e => { e.stopPropagation(); if (drag && drag.moved) return; const k = list.indexOf(g.idx); if (k < 0) return; target = Math.abs(k - cur) < .5 || OPEN[g.idx] > .6 ? k + 1 : k; });
   rig.appendChild(el); plates.push(el);
 });
@@ -670,6 +874,8 @@ function layout(){
   });
 }
 let shown = -1, sweeping = true;
+const scrolledCheck = e => { const t = e && e.target && e.target !== document ? e.target : document.scrollingElement; document.body.classList.toggle('scrolled', document.body.classList.contains('inpage') && (t.scrollTop || 0) > 24); };
+document.addEventListener('scroll', scrolledCheck, true); addEventListener('hashchange', () => setTimeout(() => document.body.classList.remove('scrolled'), 0));
 addEventListener('resize', () => fitTitle());
 /* titre : jamais plus de deux lignes — la taille baisse juste ce qu'il faut */
 function fitTitle(){
@@ -683,7 +889,7 @@ function info(){
   const k = Math.round(target), i = list[Math.max(0, Math.min(list.length-1, k))]; if (i === undefined || i === shown) return; shown = i;
   const box = $('#info');
   if (isD(i)){ const g = DIV[i];
-    box.innerHTML = `<span class="k">${pad(k+1)} / ${pad(list.length)} — Projet · ${g.items.length} affiche${g.items.length > 1 ? 's' : ''}</span><h1 class="disp">${g.name}</h1><p>${g.sub}</p><button class="btn g" id="dgo">${g.items.length > 1 ? 'Voir les affiches' : "Voir l'affiche"}<i>→</i></button>`;
+    box.innerHTML = `<span class="k">${pad(k+1)} / ${pad(list.length)} — Projet · ${g.items.length} affiche${g.items.length > 1 ? 's' : ''}</span><h1 class="disp">${g.name}</h1><p>${g.sub}</p>${g.club ? `<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn g" href="${g.club}">Découvrir le club<i>→</i></a><button class="btn g ghost" id="dgo">Voir les affiches<i>→</i></button></div>` : `<button class="btn g" id="dgo">${g.items.length > 1 ? 'Voir les affiches' : "Voir l'affiche"}<i>→</i></button>`}`;
     $('#dgo').onclick = () => { target = k + 1; };
     fitTitle(); box.classList.remove('swap-in'); void box.offsetWidth; box.classList.add('swap-in');
     $('#count').textContent = `${pad(k+1)} / ${pad(list.length)}`; $('#prog').style.width = (list.length>1 ? 100*k/(list.length-1) : 100)+'%';
@@ -786,19 +992,65 @@ function fillProject(i){
   const L = (list.includes(i) ? list : ITEMS.map((_,j)=>j)).filter(j => !isD(j)), n = ITEMS[L[(L.indexOf(i)+1) % L.length]], p = ITEMS[L[(L.indexOf(i)-1+L.length) % L.length]];
   $('#p-crumb').textContent = `${it.salle} — ${it.y}`;
   $('#p-title').textContent = a; $('#p-title').style.fontSize = a.length > 22 ? 'clamp(46px,5vw,80px)' : '';
-  $('#p-sub').textContent = b || it.sub;
+  { const h = $('#p-title'); requestAnimationFrame(() => { let fs = parseFloat(getComputedStyle(h).fontSize); while (h.scrollWidth > h.clientWidth + 1 && fs > 30){ fs -= 2; h.style.fontSize = fs + 'px'; } }); }   // un mot ne se coupe jamais en deux
+  const psub = b || it.sub; $('#p-sub').textContent = psub; $('#p-sub').style.display = !psub || psub === it.salle ? 'none' : '';   // pas de sous-titre qui répète la catégorie
   $('#p-brief').textContent = it.b;
   $('#p-chips').innerHTML = [it.st, it.tech, SPORT_FR[SPORT(it)], it.y].map(x => `<span class="pill g">${x}</span>`).join('');
   $('#p-img').src = `img/f/${it.slug}.webp`; $('#p-img').alt = it.t;
   $('#p-ctx').textContent = it.ctx; $('#p-q').textContent = it.q; $('#p-u').textContent = it.u; $('#p-r').textContent = it.res;
-  $('#p-nexta').href = '#/projet/' + n.slug; $('#p-nimg').src = `img/t/${n.slug}.webp`; $('#p-ncrumb').textContent = `${n.salle} — ${n.y}`; $('#p-ntitle').textContent = split(n.t)[0];
-  $('#p-preva').href = '#/projet/' + p.slug;
-  const pos = [['50% 50%','100%','L\'affiche'],['50% 12%','260%','Le titre'],['50% 55%','230%','Le sujet'],['50% 92%','260%','Les infos']];
+
+  const pos = DPOS = [['50% 50%','100%','L\'affiche'],['50% 12%','260%','Le titre'],['50% 55%','230%','Le sujet'],['50% 92%','260%','Les infos']];
+  { const bu = it.slug.startsWith('as-burdigala'); $('#p-detail').style.display = bu ? 'none' : ''; $('#p-clubwrap').style.display = bu ? '' : 'none'; $('#p-facts').style.display = bu ? 'none' : ''; if (bu) initClub(it.slug); }
   $('#stack').innerHTML = pos.map(([bp,bs,l]) => `<button class="card" style="background-image:url(img/f/${it.slug}.webp);background-position:${bp};background-size:${bs === '100%' ? 'cover' : bs}" aria-label="${l}"><span class="pill g tag">${l}</span></button>`).join('');
   fillFormats(it);
-  buildX(it); setStage(it); $('#proj').scrollTop = 0; explode = 0; placeX();
+  buildX(it); setStage(it); $('#proj').scrollTop = 0; explode = 0; placeX(); buildSuite(i);
 }
 const LDESC = {
+  'Sujet détouré':"Le sujet isolé de son décor par détourage automatique.",
+  'Fond rose':'Le fond rose en dégradé, base de toute la composition.',
+  'Lettres gothiques':'Les grandes lettres gothiques floutées, en bordeaux.',
+  'Dégradé':'Un voile rose qui adoucit les lettres et donne de la profondeur.',
+  'Joueurs & titre':'Les onze écussons, les numéros, le titre XI Burdigala et les deux logos.',
+  'La foule':'Les supporters de Michigan en jaune, retouchés en noir et blanc et or.',
+  'Les joueurs':"Toute l'équipe détourée, bras levés.",
+  'Lumières & confettis':'Les confettis dorés et les éclats de lumière.',
+  'Le titre':'Le « Champions » en lettres dorées et le trophée NCAA.',
+  'Ciel & soleil':'Le ciel au coucher du soleil, nettoyé des sujets : la toile de fond.',
+  'Ville':'Paris en contrebas, au premier plan.',
+  'Tour Eiffel':"La tour Eiffel détourée, à l'échelle du joueur.",
+  'Ciel & ville':'Le ciel au coucher du soleil et Paris en contrebas.',
+  'Tour Eiffel & trophée':"La tour Eiffel et le trophée, à l'échelle du joueur.",
+  'Wemby':'Wembanyama détouré, géant appuyé sur la tour, avec le maillot 2031.',
+  'Montagnes & cerisiers':'Les montagnes dans la brume et les cerisiers en fleurs.',
+  'Trophée':'Le trophée de la Coupe du monde, au premier plan.',
+  'Joueuse':'La joueuse japonaise détourée, avec le maillot 2030.',
+  'Logo & lumière':"Le logo de la Coupe du monde et la lumière douce qui unifie l'image.",
+  'Le tigre':'Le tigre en noir et blanc, gueule ouverte : toute la tension du match.',
+  'Le médaillon':"L'écusson de Cholet en médaillon, pendu à ses crocs.",
+  'Les infos':"L'affiche du match, la date et l'heure, en bas.",
+  'Date & lieu':"La date, l'heure et la salle, en petit sous les logos.",
+  'Dossier & billets':'Le dossier « Projet playoffs » et les billets, posés sur la table.',
+  'Dégradé bordeaux':'Le dégradé bordeaux qui donne sa couleur au club.',
+  'Détails & textes':'Les derniers détails : textes, griffonnages, petites touches.',
+  "Fond de l'écusson":"Le fond rose de l'écusson, qui encadre le joueur.",
+  'Fond rose':'Le fond rose texturé, couleur extérieure du club.',
+  'Joueur':"Le joueur détouré, au centre de l'affiche.",
+  'Joueur, écusson & titre':"Le joueur, l'écusson et le titre gothique, assemblés.",
+  'Joueurs':'Les joueurs détourés, posés devant le décor.',
+  'Joueurs, aile & Bordeaux':"Les joueurs, l'aile chromée de l'écusson et les monuments de Bordeaux.",
+  'Journal, ballon & café':'La une du journal, le ballon et la tasse : la mise en scène.',
+  'Logo':"Le logo, discret, en haut de l'affiche.",
+  'Logos':'Les logos des deux équipes.',
+  'Motif gothique':'La lettre gothique en filigrane, signature du club.',
+  'Parquet':'Le parquet en bois, la table sur laquelle tout est posé.',
+  'Photo du match':"La photo du match, l'émotion du but.",
+  'Score & texture':'Le score, les écussons et la trame rose.',
+  'Texture rose':'La texture rose qui adoucit le fond.',
+  'Titre, logos & motif':'Le titre « Matchday », les logos et le motif gothique.',
+  'Tribune & motif':'La tribune floutée et le motif du club.',
+  'Ville & ciel':'Londres au coucher du soleil : la ville et le ciel.',
+  'Ville de nuit':"Berlin de nuit, vu d'en haut : le décor du match.",
+  'Welcome & fiche':'Le « Welcome » gothique et la fiche du joueur.',
   'Fond':"La base : la couleur ou la matière sur laquelle tout se pose.",
   'Décor':"Le décor : la scène qui plante l'ambiance.",
   'Photo':"La photo de départ, avant tout travail.",
@@ -825,12 +1077,13 @@ const FALLBACK = [['back','Fond',"Le fond : l'ambiance et la lumière qui porten
 function fillFormats(it){
   const sec = $('#p-formats'), row = $('#p-frow');
   if (!it.v){ sec.style.display = 'none'; row.innerHTML = ''; return; }
+  $('#p-fk').textContent = it.vk || 'Déclinaisons'; $('#p-fh').textContent = it.vh || 'Un visuel, chaque format'; $('#p-ft').textContent = it.vt || "La même affiche pensée pour chaque écran : le post pour le fil, la story en plein écran. Clique sur un format pour l'ouvrir en grand.";
   sec.style.display = '';
   const avail = Math.min(innerWidth - 2*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad') || 40), 1100) - 32*(it.v.length-1) - 20*it.v.length;
   const h = Math.max(180, Math.min(560, innerHeight*.62, avail / it.v.reduce((a,v) => a + v[2], 0)));
-  row.innerHTML = it.v.map(([src,l,r],k) => `<figure><button class="fm g" data-k="${k}" style="height:${h+20}px;width:${h*r+20}px" aria-label="Ouvrir le format ${l}"><img src="${src}" alt="${it.t} — ${l}" loading="lazy"></button><figcaption>${l}</figcaption></figure>`).join('');
+  row.innerHTML = it.v.map(([src,l,r],k) => `<figure><button class="fm g${l === 'Version retenue' ? ' keep' : ''}" data-k="${k}" style="height:${h+20}px;width:${h*r+20}px" aria-label="Ouvrir le format ${l}"><img src="${src}" alt="${it.t} — ${l}" loading="lazy"></button><figcaption>${l}</figcaption></figure>`).join('');
 }
-$('#p-frow').onclick = e => { const b = e.target.closest('.fm'); if (!b) return; const v = ITEMS[pi].v[+b.dataset.k]; openViewer(pi, v[0], v[1]); };
+$('#p-frow').onclick = e => { const b = e.target.closest('.fm'); if (!b) return; const v = ITEMS[pi].v[+b.dataset.k]; openViewer(pi, v[0], v[1], +b.dataset.k); };
 function buildX(it){
   const r = it.L ? it.lr : it.r;
   const h = Math.min(innerHeight*0.56, 520, innerWidth*0.62/r), w = h*r, xr = $('#xrig'); xw = w;
@@ -840,8 +1093,8 @@ function buildX(it){
     xr.innerHTML = it.L.map(([f,l],k) => `<div class="ly psd${k===0?' base':''}" data-k="${k}" style="${box}"><img src="img/l/${f}" alt="" decoding="async"><span class="lbl g">${l}</span></div>`).join('')
       + `<div class="ly cover" style="${box}"><img src="img/f/${it.slug}.webp" alt=""></div>`;
     steps = it.L.map(([,l]) => [l, LDESC[l] || '']);
-    $('#p-lintro').textContent = `Les calques du vrai fichier Photoshop, regroupés en ${it.L.length} plaques de verre.`;
-    $('#p-lnote').textContent = 'Calques réels du PSD · regroupés pour rester lisibles';
+    $('#p-lintro').textContent = it.L.some(x => x[1] === 'Sujet détouré') ? `Le fichier Photoshop est aplati : j'ai séparé l'affiche en ${it.L.length} plaques de verre, le fond et le sujet détouré automatiquement.` : `Les calques du vrai fichier Photoshop, regroupés en ${it.L.length} plaques de verre.`;
+    $('#p-lnote').textContent = '';
   } else {
     xr.innerHTML = FALLBACK.map(([c,l],k) => `<div class="ly ${c}" data-k="${k}" style="${box}">${c==='back'||c==='poster'?`<img src="img/f/${it.slug}.webp" alt="">`:''}<span class="lbl g">${l}</span></div>`).join('');
     steps = FALLBACK.map(([,l,d]) => [l, d]);
@@ -866,11 +1119,18 @@ $('#proj').addEventListener('scroll', () => {
 }, {passive:true});
 $('#proj').addEventListener('pointermove', e => { mx = (e.clientX/innerWidth - .5); my = (e.clientY/innerHeight - .5); });
 $('#p-poster').onclick = () => openViewer(pi);
-$('#stack').onclick = e => { if (e.target.closest('.card')) openViewer(pi); };
+$('#stack').onclick = e => { const c = e.target.closest('.card'); if (!c) return; openDetail([...$('#stack').children].indexOf(c)); };
 
 /* 06 — plein écran avec loupe */
-let vi = 0;
-function openViewer(i, src, sub){ vi = i; const it = ITEMS[i]; $('#v-img').src = src || `img/f/${it.slug}.webp`; $('#v-title').textContent = split(it.t)[0] + (sub ? ' · ' + sub.split(' · ')[0] : ''); $('#viewer').classList.add('on'); }
+let vi = 0, vv = -1, vd = -1, DPOS = [];   // vd : vignette « De près » ouverte en plein écran
+function openDetail(k){
+  vd = k; vv = -1; const it = ITEMS[pi], [bp,bs] = DPOS[k], c = $('#v-crop');
+  const mob = innerWidth < 700, H = Math.min(innerHeight*(mob ? .74 : .88), (innerWidth*(mob ? .9 : .82))*334/250), Wd = H*250/334;
+  Object.assign(c.style, {width: Wd+'px', height: H+'px', backgroundImage: `url(img/f/${it.slug}.webp)`, backgroundPosition: bp, backgroundSize: bs === '100%' ? 'cover' : bs, top: mob ? '46%' : '50%'});
+  c.hidden = false; $('#v-img').style.display = 'none'; vi = pi; $('#viewer').classList.add('on');
+}   // vv : index de la version ouverte (déclinaisons / pistes), -1 sinon
+let vc = -1;
+function openViewer(i, src, sub, v = -1){ vc = -1; vi = i; vv = v; vd = -1; $('#v-crop').hidden = true; $('#v-img').style.display = ''; const it = ITEMS[i]; $('#v-img').src = src || `img/f/${it.slug}.webp`; $('#v-title').textContent = split(it.t)[0] + (sub ? ' · ' + sub.split(' · ')[0] : ''); $('#viewer').classList.add('on'); }
 let vz = {s:1,x:0,y:0}; const vpts = new Map(); let vst = null, vtap = 0, vmoved = false;
 const vApply = () => { $('#v-img').style.transform = vz.s === 1 && !vz.x && !vz.y ? '' : `translate(calc(-50% + ${vz.x}px),calc(-50% + ${vz.y}px)) scale(${vz.s})`; };
 const vReset = () => { vz = {s:1,x:0,y:0}; vApply(); };
@@ -890,8 +1150,11 @@ $('#viewer').addEventListener('pointermove', e => {
 });
 const vUp = e => { vpts.delete(e.pointerId); if (vpts.size === 1){ const p = [...vpts.values()][0]; vst = {px:p.x, py:p.y, x:vz.x, y:vz.y}; } if (vz.s <= 1.02) vReset(); };
 $('#viewer').addEventListener('pointerup', vUp); $('#viewer').addEventListener('pointercancel', vUp);
-function closeViewer(){ vReset(); $('#viewer').classList.remove('on'); $('#loupe').style.opacity = 0; }
-function stepViewer(d){ const L = (list.includes(vi) ? list : ITEMS.map((_,j)=>j)).filter(j => !isD(j)); openViewer(L[(L.indexOf(vi)+d+L.length) % L.length]); }
+function closeViewer(){ vReset(); vd = -1; $('#v-crop').hidden = true; $('#v-img').style.display = ''; $('#viewer').classList.remove('on'); $('#loupe').style.opacity = 0; }
+function stepViewer(d){ if (vc >= 0){ const Z = $$('#p-clubwrap [data-z]'); vc = (vc + d + Z.length) % Z.length; const z = Z[vc], k = vc; openViewer(pi, z.dataset.z, z.dataset.c); vc = k; return; }   // dans la fiche club : d'une image du club à l'autre
+  if (vd >= 0) return openDetail((vd + d + DPOS.length) % DPOS.length);   // dans « De près » : d'une vignette à l'autre
+  if (vv >= 0 && ITEMS[vi].v){ const V = ITEMS[vi].v, n = (vv + d + V.length) % V.length; return openViewer(vi, V[n][0], V[n][1], n); }   // dans les versions : on passe d'une version à l'autre
+  const L = (list.includes(vi) ? list : ITEMS.map((_,j)=>j)).filter(j => !isD(j)); openViewer(L[(L.indexOf(vi)+d+L.length) % L.length]); }
 $('#vclose').onclick = closeViewer; $('#vprev').onclick = () => stepViewer(-1); $('#vnext').onclick = () => stepViewer(1);
 $('#viewer').addEventListener('pointermove', e => {
   const img = $('#v-img'), r = img.getBoundingClientRect(), lp = $('#loupe'), Z = 2.6;
@@ -930,6 +1193,226 @@ function closeContact(){ $('#contact').classList.remove('on'); setNav(location.h
 $('#cclose').onclick = closeContact; $('#contact').addEventListener('click', e => { if (e.target.id === 'contact') closeContact(); });
 $$('[data-copy]').forEach(b => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy).then(()=>{ b.textContent = 'Copié'; setTimeout(()=>b.textContent='Copier', 1500); }).catch(()=>{}); });
 
+/* 03 — fiche club AS Burdigala */
+const CLUB = [['as-burdigala-matchday','Matchday','Le jour de match'],['as-burdigala-xi-de-depart','XI de départ','La composition'],['as-burdigala-score-fin-de-match','Score fin de match','Le résultat'],['as-burdigala-joueur-du-mois','Joueur du mois','Le joueur'],['as-burdigala-welcome-williams-goss','Welcome Williams Goss','La recrue']];
+let clubIO = null;
+function initClub(cur){
+  $('#c-row').innerHTML = CLUB.filter(c => c[0] !== cur).map(([s,t,k]) => `<figure><a class="g" href="#/projet/${s}"><img src="img/t/${s}.webp" alt="${t}" loading="lazy"><span class="ct">${t}</span></a></figure>`).join('');
+  initKits(); initCharte(); stageBuild(cur); setTimeout(stageUpdate, 80);
+  const pg = $('#proj');
+  if (!clubIO){
+    // les stories ne se chargent et ne jouent que quand on les voit
+    clubIO = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting){ if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }), {root: pg, threshold: .25});
+    $$('#c-move video').forEach(v => clubIO.observe(v)); initMood();
+    pg.addEventListener('scroll', stageUpdate, {passive: true}); addEventListener('resize', () => { stageSize(); stageUpdate(); });
+    pg.addEventListener('click', e => { const z = e.target.closest('#p-clubwrap [data-z]'); if (!z) return; openViewer(pi, z.dataset.z, z.dataset.c); vc = $$('#p-clubwrap [data-z]').indexOf(z); });
+  }
+}
+function clubLeave(){ $$('#c-move video').forEach(v => v.pause()); if (typeof t3Stop === 'function' && !$('#p-clubwrap').offsetParent) t3Stop(); }
+
+/* animation : de l'affiche au club entier */
+let CS = null;
+/* disposition PC : [x en % de la largeur, y en % de la hauteur, rotation finale, échelle finale] — logo, charte, 3 maillots, puis 4 affiches */
+const DES = [[-.155,.21,-3,1],[-.31,.03,-2,1],[-.325,-.26,-4,1],[-.185,-.33,3,1],[.01,-.34,-2,1],[.185,-.23,3,1],[.345,-.06,-2,1],[.305,.13,3,1],[.14,.22,-3,1]];
+const sm = x => { x = Math.max(0, Math.min(1, x)); return x*x*(3 - 2*x); };
+function stageBuild(cur){
+  const items = [['img/f/'+cur+'.webp','po',.5,'poster'], ['img/club/burd-logo.webp','logo',.22], ['img/club/burd-charte.webp','po',.34], ['img/club/burd-dom-recto.webp?v=4','kit',.2], ['img/club/burd-ext-recto.webp?v=4','kit',.2], ['img/club/burd-gk-recto.webp?v=4','kit',.2]]
+    .concat(CLUB.filter(c => c[0] !== cur).map(c => ['img/f/'+c[0]+'.webp','po',.27]));
+  $('#cs-items').innerHTML = items.map(([src,k,h]) => `<div class="cs-it ${k}"><img src="${src}" alt="" loading="lazy"></div>`).join('');
+  CS = {els: $$('#cs-items .cs-it'), h: items.map(i => i[2]), n: items.length};
+  stageSize(); stageUpdate();
+}
+function stageSize(){
+  if (!CS) return; const st = $('#c-stage .stick'); CS.W = st.clientWidth; CS.H = st.clientHeight; CS.S = Math.min(CS.H, CS.W * 1.35);
+  CS.els.forEach((el, i) => { el.style.height = Math.round(CS.h[i] * CS.S * (i && CS.W >= 700 ? 1.15 : 1)) + 'px'; });
+}
+function stageUpdate(){
+  if (!CS) return; const pg = $('#proj'), st = $('#c-stage'); if (!pg.classList.contains('on') || !st.offsetParent) return;
+  const sk = $('#c-stage .stick'); if (CS.W !== sk.clientWidth || CS.H !== sk.clientHeight) stageSize();
+  const r = st.getBoundingClientRect(), span = r.height - innerHeight; const p = Math.max(0, Math.min(1, -r.top / span));
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, P = rm ? 1 : p;
+  const W = CS.W, H = CS.H, S = CS.S, mob = W < 700, rx = mob ? W * .37 : Math.min(W * .27, H * .29), ry = H * (mob ? .24 : .27), oy = H * (mob ? .03 : -.08), n = CS.n - 1;
+  CS.els.forEach((el, i) => {
+    if (i === 0){ // l'affiche cliquée : grande au départ, puis reculée au centre
+      const k = sm(P / .55), sc = 1.5 - .5 * k * 1.0; // 1.5 -> 1.0 de sa taille de base
+      const f = 1.55 - .55 * k; el.style.transform = `translate(-50%,-50%) translateY(${oy*k}px) scale(${f})`; el.style.opacity = 1; el.style.zIndex = 5; return; }
+    const j = i - 1, a = (120 + j * (300 / (n - 1))) * Math.PI / 180, t = sm((P - .18 - j * .035) / .42);
+    let x = Math.cos(a) * rx * t, y = Math.sin(a) * ry * t + oy * t, sc = .25 + .75 * t, rot = (j % 2 ? 1 : -1) * (1 - t) * 14 + (j % 3 - 1) * 3 * t;
+    if (false && !mob && DES[j]){ const d = DES[j]; x = d[0] * W * t; y = (d[1] * H + oy) * t; sc = .25 + .75 * t * d[3]; rot = (j % 2 ? 1 : -1) * (1 - t) * 14 + d[2] * t; }
+    el.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`; el.style.opacity = t; el.style.zIndex = j === 0 ? 8 : 2 + (j % 3);
+  });
+  $('#cs-cue').style.opacity = 1 - sm(P / .1);
+  $('#cs-a').style.opacity = 1 - sm(P / .22); $('#cs-a').style.transform = `translateY(${-sm(P / .22) * 16}px)`;
+  const b = sm((P - .62) / .22); $('#cs-b').style.opacity = b; $('#cs-b').style.transform = `translateY(${(1 - b) * 24}px)`;
+}
+
+/* charte : un élément = une explication (textes provisoires, à remplacer par les vrais) */
+const CHARTE = [
+  {k:'logo', n:'Logo principal', t:'Le blason', vis:'<img src="img/club/burd-logo.webp" alt="">', z:'img/club/burd-logo.webp', d:"Un écusson en forme de bouclier, comme des armoiries. L'aigle ailé domine le blason, la devise « Ex Cinere Resurgo » (des cendres je renais) raconte l'histoire du club, et 2026 marque sa naissance."},
+  {k:'typo', n:'Logo typographique', t:'Le mot seul', vis:'<img src="img/club/burd-typo.webp" alt="" style="width:100%;height:100%;object-fit:cover">', z:'img/club/burd-typo.webp', d:"La version « mot » du logo, pour les endroits où le blason est trop détaillé : bandeaux, sponsors, titres. Capitales en relief, bordeaux sur crème."},
+  {k:'sym', n:'Symbole', t:'Le logo secondaire', vis:'<img src="img/club/burd-symbole.webp" alt="">', z:'img/club/burd-symbole.webp', d:"L'aigle seul, détaché du blason. Il sert de signature discrète : motif sur les affiches, broderie, avatar. Il porte l'idée d'envol et de renaissance de la devise."},
+  {k:'base', n:'Baseline', t:'Ex Cinere Resurgo', vis:'<img src="img/club/burd-baseline.webp" alt="" style="height:100%;width:auto">', z:'img/club/burd-baseline.webp', d:"La baseline du club, en latin : « Ex Cinere Resurgo », des cendres je renais. Elle dit l'idée du projet : un club qui repart de zéro et se relève. Elle est écrite en gothique sur un ruban bordeaux, comme sur une devise d'armoiries, et se pose sous le blason ou sur les affiches.", wide:1},
+  {k:'col', n:'Couleurs', t:'Rose, bordeaux, crème', vis:'<div class="sws"><i style="background:#ED539E"></i><i style="background:#6B0B21"></i><i style="background:#F8E9CF"></i></div>', d:"Rose #ED539E : l'audace, ce qui distingue le club des classiques. Bordeaux #6B0B21 : la ville et le vin, l'ancrage. Crème #F8E9CF : la douceur qui relie les deux, pour les textes et les liserés.", wide:1},
+  {k:'pol', n:'Polices', t:'Gothique et sans-serif', vis:'<img src="img/club/burd-polices.webp" alt="" style="width:100%;height:100%;object-fit:cover">', z:'img/club/burd-polices.webp', d:"Old English Text MT : le gothique de l'histoire et des armoiries, pour les noms et titres d'honneur. Livvic : une sans-serif ronde et lisible pour l'information (scores, dates, noms).", wide:1}
+];
+function initCharte(){
+  if (initCharte.done) return; initCharte.done = true;
+  $('#ctiles').innerHTML = CHARTE.map(c => `<button class="ct${c.wide ? ' wide' : ''}" data-t="${c.k}"><span class="vis">${c.vis}</span><b>${c.n}</b></button>`).join('');
+  $('#ctiles').onclick = e => { const b = e.target.closest('.ct'); if (b) setCharte(b.dataset.t); };
+  setCharte('logo');
+}
+function setCharte(k){
+  const c = CHARTE.find(x => x.k === k);
+  $$('#ctiles .ct').forEach(b => b.classList.toggle('on', b.dataset.t === k));
+  $('#cpanel').innerHTML = `<span class="k">${c.n}</span><h3 class="disp">${c.t}</h3><p>${c.d}</p>` + (c.z ? `<button class="btn g big" data-z="${c.z}" data-c="${c.n}">Voir en grand<i>⤢</i></button>` : '');
+}
+
+/* la suite du projet : les affiches du même projet, sur un cylindre qui tourne au défilement */
+const suite = {L:[], els:[], f:0, t:0, n:0, k:-1, raf:0, idle:0, moved:false};
+function buildSuite(i){
+  const g = PROJECTS.find(g => g.items.includes(i)), grp = g ? g.items : [i];
+  const at = grp.indexOf(i), o = grp.slice(at + 1).concat(grp.slice(0, at + 1));
+  suite.L = o; suite.n = o.length; suite.f = suite.t = 0; suite.k = -1;
+  $('#suite').style.display = o.length > 1 ? '' : 'none';
+  if (g){ $('#s-kick').textContent = 'La suite du projet · ' + g.name; }
+  $('#sring').innerHTML = '';
+  suite.els = o.map((j,k) => { const it = ITEMS[j], b = document.createElement('button'); b.className = 'sp'; b.setAttribute('aria-label', split(it.t)[0]); b.innerHTML = `<img src="img/t/${it.slug}.webp" alt="" loading="lazy" draggable="false"><span>${split(it.t)[0]}</span><i></i>`; b.onclick = () => { if (suite.moved) return; if (Math.round(suite.t) === k) openSlug(it.slug); else suiteTo(k); }; $('#sring').appendChild(b); return b; });
+  drawSuite();
+}
+const clampS = v => Math.min(suite.n - 1, Math.max(0, v));
+function suiteTo(v){ suite.t = clampS(v); suiteLoop(); }
+function suiteLoop(){ if (suite.raf) return; const step = () => { suite.f += (suite.t - suite.f) * .14; if (Math.abs(suite.t - suite.f) < .002) suite.f = suite.t; drawSuite(); suite.raf = Math.abs(suite.t - suite.f) > 0 ? requestAnimationFrame(step) : 0; }; suite.raf = requestAnimationFrame(step); }
+function suiteSnap(){ clearTimeout(suite.idle); suite.idle = setTimeout(() => suiteTo(Math.round(suite.t)), 140); }
+function drawSuite(){
+  const r = $('#srail'); if (!suite.n || !r || !r.clientWidth) return;
+  const f = suite.f, W = r.clientWidth, H = r.clientHeight;
+  const h = Math.min(H * .9, W < 700 ? W * .62 : 440), w = h * .8, R = w * 2.7, step = 24;
+  r.style.perspective = (R * 2.3) + 'px';
+  $('#sring').style.transform = `translateZ(${-R}px)`;
+  suite.els.forEach((el, k) => {
+    const d = k - f, ad = Math.abs(d);
+    if (ad > 3.4){ el.style.display = 'none'; return; }
+    el.style.display = ''; el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.marginLeft = (-w/2) + 'px'; el.style.marginTop = (-h/2) + 'px';
+    el.style.transform = `rotateY(${d * step}deg) translateZ(${R}px)`;
+    el.style.zIndex = 100 - Math.round(ad * 10); el.querySelector('i').style.opacity = Math.min(.7, ad * .22);
+    el.style.opacity = ad > 2.6 ? Math.max(0, 1 - (ad - 2.6) / .8) : 1;
+  });
+  const k = Math.round(f);
+  if (k !== suite.k){ suite.k = k; const it = ITEMS[suite.L[k]]; $('#s-crumb').textContent = `${k + 1} / ${suite.n} · glisse sur le côté`; $('#s-open').href = '#/projet/' + it.slug; }
+}
+(function(){
+  const r = $('#srail'); let d = null;
+  r.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); suite.t = clampS(suite.t + e.deltaX / 260); suite.moved = true; setTimeout(() => suite.moved = false, 60); suiteLoop(); suiteSnap(); }, {passive:false});
+  r.addEventListener('pointerdown', e => { d = {x:e.clientX, t:suite.t, on:false}; });
+  addEventListener('pointermove', e => { if (!d) return; const dx = e.clientX - d.x; if (!d.on && Math.abs(dx) > 6){ d.on = true; suite.moved = true; r.classList.add('drag'); } if (d.on){ suite.t = clampS(d.t - dx / (r.clientWidth * .2)); suite.f = suite.t; drawSuite(); } });
+  addEventListener('pointerup', () => { if (!d) return; const on = d.on; d = null; r.classList.remove('drag'); if (on){ suiteTo(Math.round(suite.t)); setTimeout(() => suite.moved = false, 0); } });
+  addEventListener('keydown', e => { const su = $('#suite'); if (!su || su.offsetParent === null || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; const b = su.getBoundingClientRect(), vh = innerHeight; if (b.top > vh * .6 || b.bottom < vh * .4) return; suiteTo(Math.round(suite.t) + (e.key === 'ArrowRight' ? 1 : -1)); });
+  addEventListener('resize', drawSuite);
+  document.addEventListener('scroll', () => { if (suite.k < 0) drawSuite(); }, true);
+})();
+/* ambiances : une vidéo à la fois, au choix, puis la suivante */
+const MOODS = [
+  {k:'plage', n:'Au grand air', d:"Un t-shirt au vent, sous le ciel bleu"},
+  {k:'rue', n:'Dans le métro', d:"Le maillot grenat dans la ville"},
+  {k:'stade', n:'Au stade', d:"Le blason sur la façade, drapeau en tribune"}
+];
+const mood = {i:0, vis:false};
+function initMood(){
+  const v = $('#mvid'); if (!v || initMood.done) return; initMood.done = true;
+  $('#mlist').innerHTML = MOODS.map((m,i) => `<button class="mi" data-i="${i}"><img src="img/club/mood-${m.k}.webp" alt=""><span><b>${m.n}</b><small>${m.d}</small></span><i></i></button>`).join('');
+  $('#mlist').onclick = e => { const b = e.target.closest('.mi'); if (b) moodSet(+b.dataset.i, true); };
+  v.onended = () => moodSet((mood.i + 1) % MOODS.length, true);
+  v.ontimeupdate = () => { const bar = $('#mlist .mi.on i'); if (bar && v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; };
+  new IntersectionObserver(en => { mood.vis = en[0].isIntersecting; mood.vis ? v.play().catch(()=>{}) : v.pause(); }, {root: $('#proj'), threshold:.4}).observe($('#c-mood .mstage'));
+  moodSet(0, false);
+}
+function moodSet(i, play){
+  const v = $('#mvid'), m = MOODS[i]; mood.i = i;
+  $$('#mlist .mi').forEach((b,j) => { b.classList.toggle('on', j === i); b.querySelector('i').style.width = '0'; });
+  v.poster = `img/club/mood-${m.k}.webp`; v.src = `img/club/mood-${m.k}.mp4`; v.load();
+  if (play || mood.vis) v.play().catch(()=>{});
+}
+const KITS = {
+  dom:{n:'Domicile', f:'img/club/burd-dom-recto.webp?v=4', d:'img/club/burd-dom-dessin.webp?v=6', b:'img/club/burd-dom-verso.webp?v=6', db:'img/club/burd-dom-verso-dessin.webp?v=6', ph:[['img/club/burd-dom-cuisine.webp','Domicile · cuisine bordelaise'],['img/club/burd-dom-filet.webp','Domicile · accroché au filet'],['img/club/burd-dom-vestiaire.webp','Domicile · au vestiaire'],['img/club/burd-maillot-dos.webp','Domicile · le dos, dans les gradins'],['img/club/burd-dom-balcon.webp','Domicile · sur le balcon'],['img/club/burd-dom-silhouette.webp','Domicile · en silhouette']]},
+  ext:{n:'Extérieur', f:'img/club/burd-ext-recto.webp?v=4', d:'img/club/burd-ext-dessin.webp?v=4', b:'img/club/burd-ext-verso.webp?v=3', db:'img/club/burd-ext-verso-dessin.webp?v=5', ph:[['img/club/burd-ext-herbe.webp','Extérieur · sur l\'herbe'],['img/club/burd-dom-filet.webp','Extérieur · accroché au filet'],['img/club/burd-ext-vestiaire.webp','Extérieur · le dos, au vestiaire'],['img/club/burd-ext-cuisine.webp','Extérieur · cuisine bordelaise'],['img/club/burd-ext-macro.webp','Extérieur · l\'écusson de près'],['img/club/burd-ext-silhouette.webp','Extérieur · en silhouette']]},
+  gk:{n:'Gardien', f:'img/club/burd-gk-recto.webp?v=4', d:'img/club/burd-gk-dessin.webp?v=4', b:'img/club/burd-gk-verso.webp?v=3', db:'img/club/burd-gk-verso-dessin.webp?v=8', ph:[['img/club/burd-gk-sol.webp','Gardien · avec ses gants'],['img/club/burd-gk-filet.webp','Gardien · accroché au filet'],['img/club/burd-gk-vestiaire.webp','Gardien · le dos, au vestiaire'],['img/club/burd-gk-cuisine.webp','Gardien · cuisine bordelaise'],['img/club/burd-gk-macro.webp','Gardien · l\'écusson de près'],['img/club/burd-gk-main.webp','Gardien · à la main'],['img/club/burd-gk-silhouette.webp','Gardien · en silhouette']]}
+};
+let kitK = 'dom', kitFlip = false;
+let t3 = {a:0, tgt:0, vel:0, drag:false, auto:true, imgs:[], ok:[], n:0, on:false, raf:0, tw:null, last:0, hist:[], drawn:-1};
+function t3Draw(){
+  const c = $('#k3dc'), n = t3.n; if (!c || !n) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
+  if (!w || !h) return; if (c.width !== w || c.height !== h){ c.width = w; c.height = h; t3.drawn = -1; }
+  const f = ((t3.a / 360 * n) % n + n) % n, i0 = Math.floor(f), i1 = (i0 + 1) % n, k = f - i0;
+  const key = Math.round(f * 40); if (key === t3.drawn) return; t3.drawn = key;
+  const x = c.getContext('2d'); x.clearRect(0, 0, w, h); x.imageSmoothingQuality = 'high';
+  const pick = i => { if (t3.ok[i]) return t3.imgs[i]; for (let d = 1; d < n; d++){ if (t3.ok[(i + d) % n]) return t3.imgs[(i + d) % n]; if (t3.ok[(i - d + n) % n]) return t3.imgs[(i - d + n) % n]; } return null; };
+  const A = pick(i0), B = pick(i1); if (!A) return; const kk = k < .3 ? 0 : k > .7 ? 1 : (q => q * q * (3 - 2 * q))((k - .3) / .4);
+  const s = Math.min(w / A.naturalWidth, h / A.naturalHeight), dw = A.naturalWidth * s, dh = A.naturalHeight * s, ox = (w - dw) / 2, oy = (h - dh) / 2;
+  x.globalAlpha = 1; x.drawImage(kk > .99 && B ? B : A, ox, oy, dw, dh);
+  if (B && B !== A && kk > .01 && kk <= .99){ x.globalAlpha = kk; x.drawImage(B, ox, oy, dw, dh); x.globalAlpha = 1; }
+}
+function t3Loop(now){
+  if (!t3.on) return; const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dt = Math.min(50, now - (t3.last || now)) / 16.67; t3.last = now;
+  if (t3.tw){ const k = Math.min(1, (now - t3.tw.t0) / 1000), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; t3.tgt = t3.tw.from + (t3.tw.to - t3.tw.from) * e; t3.a = t3.tgt; if (k >= 1) t3.tw = null; }
+  else {
+    if (!t3.drag){ if (Math.abs(t3.vel) > .01){ t3.tgt += t3.vel * dt; t3.vel *= Math.pow(.955, dt); } else if (t3.auto && !rm) t3.tgt += .18 * dt; }
+    t3.a += (t3.tgt - t3.a) * (1 - Math.pow(1 - .28, dt));   // lissage : la rotation suit le doigt sans à-coups
+  }
+  t3Draw(); t3.raf = requestAnimationFrame(t3Loop);
+}
+function t3Start(fr){
+  t3.on = true; t3.n = fr.n; t3.imgs = []; t3.ok = []; t3.a = t3.tgt = 0; t3.vel = 0; t3.auto = true; t3.tw = null; t3.drawn = -1; t3.last = 0;
+  const bar = $('#k3dload'), done = () => { const c = t3.ok.filter(Boolean).length; bar.firstChild.style.width = c / fr.n * 100 + '%'; if (c === fr.n) bar.style.opacity = 0; t3.drawn = -1; };
+  bar.style.opacity = 1; bar.firstChild.style.width = 0;
+  // ordre de chargement : face, dos, profils, puis le reste (rotation utilisable tout de suite)
+  const order = [], seen = new Set(); for (let step = fr.n; step >= 1; step = Math.floor(step / 2)) for (let i = 0; i < fr.n; i += step) if (!seen.has(i)){ seen.add(i); order.push(i); }
+  for (let i = 0; i < fr.n; i++) if (!seen.has(i)) order.push(i);
+  for (let i = 0; i < fr.n; i++){ t3.imgs.push(new Image()); t3.ok.push(false); }
+  order.forEach(i => { const im = t3.imgs[i]; im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { t3.ok[i] = true; done(); }); }; im.src = fr.d + String(i).padStart(fr.n > 99 ? 3 : 2, '0') + '.webp'; });
+  $('#kstage').classList.remove('hasdrag'); cancelAnimationFrame(t3.raf); t3.raf = requestAnimationFrame(t3Loop);
+}
+function t3Stop(){ t3.on = false; cancelAnimationFrame(t3.raf); }
+let kph = {i:0, list:[], t:0, vis:false, c:0};
+function kphShow(i, fast){ const it = kph.list[i], L = [$('#kphoto-img'), $('#kphoto-img2')], b = $('#kphoto'); kph.i = i;
+  const meta = () => { b.dataset.z = it[0]; b.dataset.c = it[1]; $('#kcap').textContent = it[1]; $$('#kdots i').forEach((x, j) => x.classList.toggle('on', j === i)); };
+  const old = L[kph.c], nw = L[1 - kph.c];
+  if (fast){ clearTimeout(kph.to); old.src = it[0]; old.style.transition = 'none'; old.style.opacity = 1; nw.style.transition = 'none'; nw.style.opacity = 0; requestAnimationFrame(() => { old.style.transition = nw.style.transition = ''; }); return meta(); }
+  nw.onload = null; nw.src = it[0];
+  const go = () => { nw.style.zIndex = 1; old.style.zIndex = 0; nw.style.opacity = 1; meta(); clearTimeout(kph.to); kph.to = setTimeout(() => { old.style.opacity = 0; }, 800); kph.c = 1 - kph.c; };
+  if (nw.complete && nw.naturalWidth) go(); else nw.onload = go; }
+function kphTick(){ if (kph.vis && kph.list.length > 1) kphShow((kph.i + 1) % kph.list.length); }
+function kphStart(list){ clearInterval(kph.t); clearTimeout(kph.to); kph.list = list; kph.i = 0; kph.c = 0; $('#kdots').innerHTML = list.map(() => '<i></i>').join(''); list.forEach(x => { const p = new Image(); p.src = x[0]; }); kphShow(0, true); kph.t = setInterval(kphTick, 2000); }
+function setKit(k){
+  kitK = k; kitFlip = false; const d = KITS[k];
+  $('#kfront').style.backgroundImage = `url(${d.f})`; $('#kdraw').style.backgroundImage = d.d ? `url(${d.d})` : ''; $('#kbdraw').style.backgroundImage = d.db ? `url(${d.db})` : ''; $('#kj').classList.remove('flip'); kitCmp(); $('#kback').style.backgroundImage = d.b ? `url(${d.b})` : '';
+  const is3 = !!d.fr; $('#k3d').hidden = !is3; $('#kj').style.display = is3 ? 'none' : ''; if (is3) t3Start(d.fr); else t3Stop();
+  $('#kflip').style.display = d.b ? '' : 'none'; $('#kflip').textContent = 'Voir le dos ↻';
+  kphStart(d.ph);
+  $$('#kt button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); }
+function kitCmp(){ const d = KITS[kitK], has = kitFlip ? !!d.db : !!d.d; $('#kj').classList.toggle('nodraw', !has); $('#kstage').classList.toggle('cmp', has); if (has) kitSweep(); else cancelAnimationFrame(kitSweep.r); }
+function kitSweep(){ const j = $('#kj'); cancelAnimationFrame(kitSweep.r); const t0 = performance.now(), ez = u => u * u * (3 - 2 * u); const f = n => { const u = Math.min(1, (n - t0) / 2200); const p = u < .55 ? 8 + 84 * ez(u / .55) : 92 - 42 * ez((u - .55) / .45); j.style.setProperty('--p', p + '%'); if (u < 1) kitSweep.r = requestAnimationFrame(f); }; kitSweep.r = requestAnimationFrame(f); }
+function kitTilt(x, y){ return; if (KITS[kitK].fr) return; const j = $('#kj'); j.style.setProperty('--ry', (kitFlip ? 180 : 0) + x * 22 + 'deg'); j.style.setProperty('--rx', -y * 10 + 'deg'); }
+function initKits(){
+  if (initKits.done) return; initKits.done = true;
+  $('#kt').innerHTML = Object.entries(KITS).map(([k, d]) => `<button data-k="${k}">${d.n}</button>`).join('');
+  $('#kt').onclick = e => { const b = e.target.closest('button'); if (b) setKit(b.dataset.k); };
+  const st = $('#kstage'); new IntersectionObserver(en => { kph.vis = en[0].isIntersecting; }, {threshold:.4}).observe($('#kphoto'));
+  const flip = () => { if (!KITS[kitK].b || (KITS[kitK].fr && t3.moved)) return; kitFlip = !kitFlip; if (KITS[kitK].fr){ const to = kitFlip ? Math.round((t3.a - 180) / 360) * 360 + 180 : Math.round(t3.a / 360) * 360; t3.tgt = t3.a; t3.auto = false; t3.vel = 0; t3.tw = {from: t3.a, to, t0: performance.now()}; } $('#kj').classList.toggle('flip', kitFlip); kitCmp(); $('#kflip').textContent = kitFlip ? 'Voir la face ↻' : 'Voir le dos ↻'; };
+  $('#kflip').onclick = e => { e.stopPropagation(); flip(); };
+  let cd = false; const cmpSet = e => { const r = $('#kj').getBoundingClientRect(); $('#kj').style.setProperty('--p', Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) + '%'); };
+  st.addEventListener('pointerdown', e => { if (KITS[kitK].fr || !(kitFlip ? KITS[kitK].db : KITS[kitK].d) || e.target.closest('#kflip')) return; cd = true; cancelAnimationFrame(kitSweep.r); st.setPointerCapture(e.pointerId); cmpSet(e); });
+  st.addEventListener('pointermove', e => { if (cd) cmpSet(e); });
+  const cu = () => { cd = false; }; st.addEventListener('pointerup', cu); st.addEventListener('pointercancel', cu);
+  let px = 0, lx = 0;
+  st.addEventListener('pointerdown', e => { if (!KITS[kitK].fr || e.target.closest('#kflip')) return; t3.drag = true; t3.moved = false; t3.auto = false; t3.tw = null; t3.tgt = t3.a; px = lx = e.clientX; t3.vel = 0; t3.hist = [[performance.now(), t3.tgt]]; st.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove', e => { if (!t3.drag) return; const dx = e.clientX - lx; lx = e.clientX; if (Math.abs(e.clientX - px) > 4){ t3.moved = true; st.classList.add('hasdrag'); } const g = 360 / Math.max(260, st.clientWidth * .9); t3.tgt += dx * g; const t = performance.now(); t3.hist.push([t, t3.tgt]); while (t3.hist.length > 2 && t - t3.hist[0][0] > 90) t3.hist.shift(); });
+  const up = () => { if (!t3.drag) return; t3.drag = false; const h = t3.hist, a = h[0], b = h[h.length - 1]; if (b && a && b[0] - a[0] > 8 && performance.now() - b[0] < 80) t3.vel = Math.max(-14, Math.min(14, (b[1] - a[1]) / (b[0] - a[0]) * 16.67)); setTimeout(() => t3.moved = false, 50); };
+  st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+  setKit('dom');
+}
+
 /* navigation : une adresse par page (#/, #/index, #/projet/…, #/regie) */
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; e.preventDefault(); if (b.dataset.go === 'contact') openContact(); else location.hash = b.dataset.go; });
 function setNav(h){ $$('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.go === h || (b.dataset.go === '#/' && (h === '#/' || h.startsWith('#/projet'))) )); }
@@ -942,12 +1425,13 @@ function route(){
   else if (h === '#/entree') { replayIntro(); return; }
   else if (h === '#/index') page = 'index';
   else if (h === '#/regie') page = 'regie';
+  else if (h === '#/club/as-burdigala') { location.replace('#/projet/as-burdigala-matchday'); return; }
   else if (h.startsWith('#/projet/') && BY[h.slice(9)] !== undefined) { fillProject(BY[h.slice(9)]); page = 'proj'; }
   else { $('#offside').classList.add('on'); }
-  if (page){ $('#'+page).classList.add('on'); if (page !== 'proj') $('#'+page).scrollTop = 0; }
+  if (page){ $('#'+page).classList.add('on'); const pg = $('#'+page); pg.style.scrollBehavior = 'auto'; pg.scrollTop = 0; pg.style.scrollBehavior = ''; }   // chaque projet s'ouvre en haut, sur le titre
   document.body.classList.toggle('inpage', !!page);
   if (!page){ shown = -1; if (h.startsWith('#/') && h.length <= 2) {} }
-  setNav(page === 'proj' ? '#/' : h);
+  setNav(page === 'proj' ? '#/' : h); clubLeave();
   if (page === 'proj'){ const k = list.indexOf(pi); if (k >= 0){ target = k; cur = k; } }
 }
 addEventListener('hashchange', route);
@@ -1017,11 +1501,18 @@ addEventListener('resize', layout);
 cur = target = list.length + 8; setStage(ITEMS[START]);
 const startHash = location.hash;
 if (startHash === '#/entree') history.replaceState(null, '', '#/');
+/* reprise : après une mise à jour du prototype on revient là où on était (page + position), sans rejouer l'intro. Pas sur le site public. */
+let RES = null, RESTORING = false;
+try { if (!/github\.io|florentinbanneville/.test(location.hostname)){ const r = JSON.parse(localStorage.getItem('fb_resume') || 'null'); if (r && Date.now() - r.t < 6 * 3600e3 && /^#\/(projet\/|index|regie)/.test(r.h || '') && (startHash === '' || startHash === '#' || startHash === '#/')){ RES = r; RESTORING = true; history.replaceState(null, '', r.h); } } } catch(e){}
+const saveResume = () => { if (RESTORING) return; try { const id = ['proj','index','regie'].find(i => $('#'+i).classList.contains('on')); if (!id) return; localStorage.setItem('fb_resume', JSON.stringify({h: location.hash, pg: id, st: $('#'+id).scrollTop, t: Date.now()})); } catch(e){} };
+let svT = 0; document.addEventListener('scroll', () => { clearTimeout(svT); svT = setTimeout(saveResume, 250); }, true); addEventListener('hashchange', () => setTimeout(saveResume, 50)); addEventListener('pagehide', saveResume);
+function restoreScroll(){ if (!RES) return; const pg = $('#'+RES.pg); if (!pg){ RESTORING = false; return; } let n = 0; const go = () => { pg.style.scrollBehavior = 'auto'; pg.scrollTop = RES.st; pg.style.scrollBehavior = ''; if (++n < 10 && Math.abs(pg.scrollTop - RES.st) > 4) setTimeout(go, 300); else setTimeout(() => { RESTORING = false; }, 400); }; go(); }
 route();
-if (matchMedia('(prefers-reduced-motion: reduce)').matches){ $('#tunnel').style.display = 'none'; cur = startK(); enter(); }
+if (matchMedia('(prefers-reduced-motion: reduce)').matches){ $('#tunnel').style.display = 'none'; cur = startK(); enter(); restoreScroll(); }
 else {
   let again = false; try { const nav = performance.getEntriesByType('navigation')[0]; again = sessionStorage.getItem('fb_in') === '1' && (!nav || nav.type === 'reload' || nav.type === 'back_forward'); sessionStorage.setItem('fb_in','1'); } catch(e){}
-  if (again && startHash !== '#/entree') loader(()=>setTimeout(enter, 150)); else tunnel(()=>setTimeout(enter, 150));
+  if (RES) loader(()=>setTimeout(()=>{ enter(); restoreScroll(); }, 150));
+  else if (again && startHash !== '#/entree') loader(()=>setTimeout(enter, 150)); else tunnel(()=>setTimeout(enter, 150));
 }   // le tunnel joue à chaque arrivée sur le site
 requestAnimationFrame(tick);
 </script>
