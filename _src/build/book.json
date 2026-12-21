@@ -1,0 +1,250 @@
+{
+ "_lisez_moi": "Textes du book. Modifie librement les champs « description », « role », etc., puis relance : python3 build/book.py. « valide »: false = texte provisoire écrit par Claude, à relire ; passe-le à true une fois relu (le PDF ne l'affiche pas, c'est juste pour suivre). Les affiches viennent de build/contenu.json.",
+ "titre_book": "Book 2026",
+ "accroche": "Affiches, identités et communication pour le sport",
+ "intro": {
+  "valide": false,
+  "texte": "Je crée des affiches de match depuis 2022 : pour des clubs qui les utilisent dans leur communication, et pour mon compte Instagram @fl0w_design_, où je mets en image l'actualité du basket et du football. Chaque affiche part d'une idée simple — une carte d'embarquement pour une montée, une une de journal pour une qualification — et se construit calque par calque. Ce book en montre une sélection, avec l'envers du décor."
+ },
+ "profil": {
+  "nom": "Florentin Banneville",
+  "titre": "Designer graphique et chargé de communication, spécialisé sport",
+  "bio": "Étudiant en Bachelor Management de projet en Design et Communication (Audencia × L'École de design Nantes Atlantique), je passe d'un brief business à une exécution créative. Le basket occupe ma vie depuis plus de quinze ans : joueur en régional, capitaine, et arbitre officiel depuis cinq ans. La saison dernière, j'ai passé les soirs de match dans les coulisses de l'Hermine de Nantes.",
+  "statut": "En alternance chez House Of Codesign · Nantes · Paris",
+  "parcours": [
+   [
+    "sept. 2026 →",
+    "Attaché de communication — House Of Codesign",
+    "Alternance · Saint-Ouen-sur-Seine",
+    "Réseaux sociaux, site web, plan de communication, photo et vidéo, événements."
+   ],
+   [
+    "2025 – 2026",
+    "Projet de communication — Hermine de Nantes",
+    "Club d'Élite 2 · soirs de match",
+    "Photos et vidéos pour les réseaux du club, interviews d'après-match, vidéo des bénévoles."
+   ],
+   [
+    "sept. – déc. 2025",
+    "Échange international — FAE Business School",
+    "Curitiba, Brésil",
+    "Marketing et management dans un contexte international."
+   ],
+   [
+    "mai – juil. 2025",
+    "Chargé de communication — Multipromatik",
+    "Stage · Nantes",
+    "Supports print et digitaux, charte Pop'Frais, stratégie de communication."
+   ],
+   [
+    "2025",
+    "Challenge Auchan Retail — finale nationale",
+    "Projet d'études · 4e place",
+    "Enquêtes terrain, prototype d'application, pitch devant la direction."
+   ]
+  ],
+  "formation": [
+   [
+    "2024 – 2027",
+    "Bachelor Management de projet en Design et Communication",
+    "Audencia × L'École de design Nantes Atlantique"
+   ]
+  ],
+  "outils": [
+   "Photoshop",
+   "Illustrator",
+   "Premiere Pro",
+   "Figma",
+   "Canva",
+   "CapCut"
+  ],
+  "ia": [
+   "Google Veo 3",
+   "Kling 3",
+   "Sora 2",
+   "Midjourney"
+  ],
+  "langues": [
+   "Français",
+   "Anglais B1",
+   "Espagnol A1"
+  ]
+ },
+ "methode": {
+  "valide": false,
+  "etapes": [
+   [
+    "Le brief",
+    "Comprendre le match, le club et le message : qu'est-ce qu'on annonce, à qui, et qu'est-ce qui doit se lire en premier ?"
+   ],
+   [
+    "L'idée",
+    "Trouver le concept qui transforme une info en événement : un voyage, une une de journal, un fauve, un couronnement."
+   ],
+   [
+    "La composition",
+    "Poser la hiérarchie : le sujet, le titre, les infos pratiques. Tout doit se lire en un coup d'œil sur un téléphone."
+   ],
+   [
+    "Les calques",
+    "Construire l'image couche par couche : fond, sujet détouré, lumières, textures, typographie."
+   ],
+   [
+    "Les déclinaisons",
+    "Adapter au format de diffusion — story, post, A4 — et garder une cohérence d'une affiche à l'autre."
+   ]
+  ]
+ },
+ "projets": [
+  {
+   "cle": "burdigala",
+   "valide": false,
+   "titre": "AS Burdigala",
+   "sous_titre": "Créer un club de A à Z",
+   "client": "Projet d'études, avec Louis Polaert",
+   "annee": "2026",
+   "role": "Identité visuelle, maillots, affiches, stories",
+   "outils": "Photoshop",
+   "diffusion": "Réseaux sociaux du club",
+   "couleur": "#6B0B21",
+   "description": "Inventer un club de football de zéro et le faire vivre comme un vrai. Avec Louis Polaert, j'ai créé l'AS Burdigala : son nom, son blason, sa charte, ses trois maillots et toute sa communication de match. Le club naît à Bordeaux : le bordeaux de la ville, un rose audacieux, une crème douce, et la devise « Ex Cinere Resurgo », des cendres je renais. Les visuels sont publiés sur nos réseaux, comme ceux d'un vrai club, au fil de la saison.",
+   "hero": "as-burdigala-matchday",
+   "affiches": [
+    "as-burdigala-matchday",
+    "as-burdigala-xi-de-depart",
+    "as-burdigala-score-fin-de-match",
+    "as-burdigala-joueur-du-mois",
+    "as-burdigala-welcome-williams-goss"
+   ],
+   "anatomie": "as-burdigala-matchday"
+  },
+  {
+   "cle": "bcr",
+   "valide": false,
+   "titre": "BC Roëze",
+   "sous_titre": "Une saison d'affiches officielles",
+   "client": "BC Roëze-sur-Sarthe, équipe U21",
+   "annee": "2025 – 2026",
+   "role": "Affiches de match, annonces, playoffs",
+   "outils": "Photoshop",
+   "diffusion": "Réseaux sociaux du club",
+   "couleur": "#0E4E7A",
+   "description": "Mon club. Pour la saison 2025-2026 des U21, montés en Régional 2, je signe les visuels de match : annonces, game days, derbys, playoffs et retours de joueurs. Quatorze affiches officielles diffusées par le club, qui gardent une même énergie d'un match à l'autre tout en changeant d'idée à chaque fois : une carte d'embarquement pour la montée, une une de journal pour la première qualification en playoffs de l'histoire du club, le fauve et le médaillon de Cholet pour le choc de la saison.",
+   "hero": "we-are-back-montee-en-regional-2",
+   "affiches": "salle:Le club",
+   "anatomie": "job-s-not-finished"
+  },
+  {
+   "cle": "hermine",
+   "valide": false,
+   "titre": "Hermine de Nantes",
+   "sous_titre": "Playoff Mode Activated",
+   "client": "Projet de cours, autour de l'Hermine de Nantes (Élite 2)",
+   "annee": "2026",
+   "role": "Affiche de match",
+   "outils": "Photoshop",
+   "diffusion": "Projet d'études",
+   "couleur": "#A3121F",
+   "description": "Annoncer le quart de finale des playoffs d'Élite 2 contre l'ADA Blois en respectant l'identité de l'Hermine — ses couleurs, ses partenaires, ses joueurs — tout en y mettant ma patte. Un projet de cours, dans la continuité de ma saison passée dans les coulisses du club, à couvrir les soirs de match en photo et en vidéo.",
+   "hero": "playoff-mode-activated-hermine-de-nantes-vs-ada-blois",
+   "affiches": [
+    "playoff-mode-activated-hermine-de-nantes-vs-ada-blois"
+   ],
+   "anatomie": "playoff-mode-activated-hermine-de-nantes-vs-ada-blois"
+  },
+  {
+   "cle": "spurs",
+   "valide": false,
+   "titre": "Conference Finals",
+   "sous_titre": "Spurs vs Thunder · NBA",
+   "client": "Création personnelle, @fl0w_design_",
+   "annee": "2026",
+   "role": "Affiche de match, recherche de direction",
+   "outils": "Photoshop",
+   "diffusion": "Instagram",
+   "couleur": "#1B1B1B",
+   "description": "Poser le duel Spurs–Thunder avant le game 1 de la finale de conférence Ouest : deux franchises, une seule place en finale. Avant d'arrêter la version finale, j'ai testé l'affiche tout en couleur, puis entièrement en noir et blanc : la version retenue garde le noir et blanc pour la tension et réserve la lumière dorée au titre.",
+   "hero": "conference-finals-spurs-vs-thunder",
+   "affiches": [
+    "conference-finals-spurs-vs-thunder",
+    "dpoy-victor-wembanyama"
+   ],
+   "anatomie": "conference-finals-spurs-vs-thunder",
+   "pistes": [
+    [
+     "img/v/conference-finals-spurs-vs-thunder-couleur.webp",
+     "Piste couleur"
+    ],
+    [
+     "img/v/conference-finals-spurs-vs-thunder-nb.webp",
+     "Piste noir et blanc"
+    ],
+    [
+     "img/f/conference-finals-spurs-vs-thunder.webp",
+     "Version retenue"
+    ]
+   ]
+  },
+  {
+   "cle": "guecelard",
+   "valide": false,
+   "titre": "Guécélard",
+   "sous_titre": "Les débuts",
+   "client": "Club de basket de Guécélard (Sarthe)",
+   "annee": "2022",
+   "role": "Affiches d'événement et de match",
+   "outils": "Canva",
+   "diffusion": "Communication du club",
+   "couleur": "#1747A6",
+   "description": "Mes premières affiches en conditions réelles, pour le club de basket de Guécélard : une journée de détection de l'équipe régionale U15 féminine, puis une demi-finale de Coupe de la Sarthe face à Mulsanne. Deux visuels utilisés par le club, avec leurs retours et leurs ajustements : c'est là que j'ai appris à rendre une info lisible en un coup d'œil.",
+   "hero": "guecelard-vs-mulsanne-demi-finale-coupe-de-la-sarthe",
+   "affiches": [
+    "journee-de-detection-u15-feminines",
+    "guecelard-vs-mulsanne-demi-finale-coupe-de-la-sarthe"
+   ],
+   "anatomie": "guecelard-vs-mulsanne-demi-finale-coupe-de-la-sarthe"
+  }
+ ],
+ "galeries": [
+  {
+   "titre": "Basket pro & NBA",
+   "texte": "Betclic Élite, Global Games, Celtics : des affiches qui suivent l'actualité, publiées sur @fl0w_design_.",
+   "affiches": [
+    "le-mans-sarthe-basket-quart-de-finale-game-1",
+    "elie-okobo-mvp",
+    "nba-berlin-game-magic-vs-grizzlies",
+    "nba-london-game-magic-vs-grizzlies",
+    "they-are-back-tatum-brown"
+   ]
+  },
+  {
+   "titre": "Football",
+   "texte": "Ligue des champions, Ligue 1, Ballon d'Or : le même goût pour le duel et la mise en scène, côté foot.",
+   "affiches": [
+    "on-est-en-ligue-1-le-mans-fc",
+    "the-revenge-real-madrid-vs-bayern-munich",
+    "atletico-vs-arsenal",
+    "finalists-saka-the-new-hero",
+    "make-history-ousmane-dembele"
+   ]
+  },
+  {
+   "titre": "Sélections, NCAA & tennis",
+   "texte": "Équipes de France, basket universitaire américain, et un premier pas vers le tennis.",
+   "affiches": [
+    "merci-les-bleues",
+    "france-2031",
+    "japan-2030",
+    "michigan-champions",
+    "la-naissance-moise-kouame"
+   ]
+  }
+ ],
+ "contact": {
+  "email": "florentin.banneville@gmail.com",
+  "telephone": "07 49 96 80 94",
+  "linkedin": "linkedin.com/in/florentin-banneville",
+  "instagram": "@fl0w_design_",
+  "site": "flobnvl.github.io"
+ }
+}
