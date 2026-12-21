@@ -4,20 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Florentin Banneville — Portfolio</title>
-<meta name="description" content="40 affiches de basket, foot et tennis, des clubs de la Sarthe à la NBA. Entrez dans la collection.">
+<meta name="description" content="__NA__ affiches de basket, foot et tennis, des clubs de la Sarthe à la NBA. Entrez dans la collection.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flobnvl.github.io/">
 <meta property="og:title" content="Florentin Banneville — Portfolio">
-<meta property="og:description" content="40 affiches de basket, foot et tennis, des clubs de la Sarthe à la NBA. Entrez dans la collection.">
+<meta property="og:description" content="__NA__ affiches de basket, foot et tennis, des clubs de la Sarthe à la NBA. Entrez dans la collection.">
 <meta property="og:image" content="https://flobnvl.github.io/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://flobnvl.github.io/">
+<link rel="preload" href="fonts/big-shoulders-display-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">__JSONLD__</script>
 <style>
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/big-shoulders-display-800.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-900.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-400.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-tight-500.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-600.woff2) format("woff2")}
 :root{
   --ink:#f5f5f7; --muted:rgba(255,255,255,.7); --faint:rgba(255,255,255,.14); --line:rgba(255,255,255,.12);
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
@@ -471,7 +480,7 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
   <div id="blackout"></div>
 </div>
 
-<a id="brand" href="#/" aria-label="Accueil">Florentin Banneville</a>
+<header><a id="brand" href="#/" aria-label="Florentin Banneville, accueil">Florentin Banneville</a></header>
 <nav id="nav" class="g" aria-label="Navigation principale">
   <button data-go="#/">Collection</button>
   <button data-go="#/index">Index</button>
@@ -481,9 +490,9 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
 
 <!-- 01 — la Rangée -->
 <section id="info" aria-live="polite"></section>
-<div id="scene" aria-label="Collection d'affiches"><div id="rig"></div></div>
-<div id="foot"><button id="filt" class="pill g" style="display:none"></button><span class="k" id="sport">Basket</span><div class="bar"><i id="prog"></i></div><span class="k" id="count">01 / 40</span></div>
-<div class="k" id="hint">Molette, flèches ou glisser · après la dernière affiche, l'index</div>
+<div id="scene" role="region" aria-label="Collection d'affiches"><div id="rig"></div></div>
+<div id="foot" role="region" aria-label="Progression dans la collection"><button id="filt" class="pill g" style="display:none"></button><span class="k" id="sport">Basket</span><div class="bar"><i id="prog"></i></div><span class="k" id="count"></span></div>
+<div class="k" id="hint" role="region" aria-label="Aide à la navigation">Molette, flèches ou glisser · après la dernière affiche, l'index</div>
 
 <!-- 02 — fiche projet -->
 <main id="proj" class="page" aria-label="Fiche projet">
@@ -637,7 +646,7 @@ body.intro #nav,body.intro #brand,body.intro #info,body.intro #foot,body.intro #
 <!-- 01b — index -->
 <main id="index" class="page" aria-label="Index">
   <div class="wrap">
-    <span class="k">Index · 40 affiches</span>
+    <span class="k">Index · __NA__ affiches</span>
     <h1 class="disp" style="margin-top:12px">Index</h1>
     <nav id="chips" aria-label="Filtrer la collection"></nav>
     <div id="grid"></div>
@@ -891,21 +900,22 @@ function fitTitle(){
   let fs = parseFloat(getComputedStyle(h).fontSize); const min = fs * .5;
   while (h.getBoundingClientRect().height > fs * .86 * 2.4 && fs > min){ fs -= 2; h.style.fontSize = fs + 'px'; }
 }
+const cntTxt = k => { const nd = list.filter(isD).length; if (!nd) return `${pad(k+1)} / ${pad(list.length)}`; let pj = 0; for (let j = 0; j <= k; j++) if (isD(list.at(j))) pj++; return `Projet ${pad(Math.max(pj, 1))} / ${pad(nd)}`; };
 function info(){
   if (document.body.classList.contains('inpage') || sweeping) return;
   if (Math.abs(target - cur) > .3) return;   // le titre change quand l'affiche arrive vraiment
   const k = Math.round(target), i = list[Math.max(0, Math.min(list.length-1, k))]; if (i === undefined || i === shown) return; shown = i;
   const box = $('#info');
   if (isD(i)){ const g = DIV[i];
-    box.innerHTML = `<span class="k">${pad(k+1)} / ${pad(list.length)} — Projet · ${g.items.length} affiche${g.items.length > 1 ? 's' : ''}</span><h1 class="disp">${g.name}</h1><p>${g.sub}</p>${g.club ? `<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn g" href="${g.club}">Découvrir le club<i>→</i></a><button class="btn g ghost" id="dgo">Voir les affiches<i>→</i></button></div>` : `<button class="btn g" id="dgo">${g.items.length > 1 ? 'Voir les affiches' : "Voir l'affiche"}<i>→</i></button>`}`;
+    box.innerHTML = `<span class="k">${cntTxt(k)} · ${g.items.length} affiche${g.items.length > 1 ? 's' : ''}</span><h1 class="disp">${g.name}</h1><p>${g.sub}</p>${g.club ? `<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn g" href="${g.club}">Découvrir le club<i>→</i></a><button class="btn g ghost" id="dgo">Voir les affiches<i>→</i></button></div>` : `<button class="btn g" id="dgo">${g.items.length > 1 ? 'Voir les affiches' : "Voir l'affiche"}<i>→</i></button>`}`;
     $('#dgo').onclick = () => { target = k + 1; };
     fitTitle(); box.classList.remove('swap-in'); void box.offsetWidth; box.classList.add('swap-in');
-    $('#count').textContent = `${pad(k+1)} / ${pad(list.length)}`; $('#prog').style.width = (list.length>1 ? 100*k/(list.length-1) : 100)+'%';
+    $('#count').textContent = cntTxt(k); $('#prog').style.width = (list.length>1 ? 100*k/(list.length-1) : 100)+'%';
     setStage(ITEMS[g.items[0]]); return; }
   const it = ITEMS[i], [a, b] = split(it.t);
-  box.innerHTML = `<span class="k">${pad(k+1)} / ${pad(list.length)} — ${it.salle}</span><h1 class="disp">${a}</h1><p>${b || it.sub}</p><a class="btn g" href="#/projet/${it.slug}">Voir le projet<i>→</i></a>`;
+  box.innerHTML = `<span class="k">${cntTxt(k)} — ${it.salle}</span><h1 class="disp">${a}</h1><p>${b || it.sub}</p><a class="btn g" href="#/projet/${it.slug}">Voir le projet<i>→</i></a>`;
   fitTitle(); box.classList.remove('swap-in'); void box.offsetWidth; box.classList.add('swap-in');
-  $('#count').textContent = `${pad(k+1)} / ${pad(list.length)}`;
+  $('#count').textContent = cntTxt(k);
   $('#prog').style.width = (list.length>1 ? 100*k/(list.length-1) : 100)+'%';
   setStage(it);
 }
@@ -1149,7 +1159,7 @@ function openDetail(k){
   c.hidden = false; $('#v-img').style.display = 'none'; vi = pi; $('#viewer').classList.add('on');
 }   // vv : index de la version ouverte (déclinaisons / pistes), -1 sinon
 let vc = -1;
-function openViewer(i, src, sub, v = -1){ vc = -1; vi = i; vv = v; vd = -1; $('#v-crop').hidden = true; $('#v-img').style.display = ''; const it = ITEMS[i]; $('#v-img').src = src || `img/f/${it.slug}.webp`; $('#v-title').textContent = split(it.t)[0] + (sub ? ' · ' + sub.split(' · ')[0] : ''); $('#viewer').classList.add('on'); }
+function openViewer(i, src, sub, v = -1){ vc = -1; vi = i; vv = v; vd = -1; $('#v-crop').hidden = true; $('#v-img').style.display = ''; const it = ITEMS[i]; $('#v-img').alt = it.t; $('#v-img').src = src || `img/f/${it.slug}.webp`; $('#v-title').textContent = split(it.t)[0] + (sub ? ' · ' + sub.split(' · ')[0] : ''); $('#viewer').classList.add('on'); }
 let vz = {s:1,x:0,y:0}; const vpts = new Map(); let vst = null, vtap = 0, vmoved = false;
 const vApply = () => { $('#v-img').style.transform = vz.s === 1 && !vz.x && !vz.y ? '' : `translate(calc(-50% + ${vz.x}px),calc(-50% + ${vz.y}px)) scale(${vz.s})`; };
 const vReset = () => { vz = {s:1,x:0,y:0}; vApply(); };
@@ -1216,7 +1226,7 @@ $$('[data-copy]').forEach(b => b.onclick = () => { navigator.clipboard?.writeTex
 const CLUB = [['as-burdigala-matchday','Matchday','Le jour de match'],['as-burdigala-xi-de-depart','XI de départ','La composition'],['as-burdigala-score-fin-de-match','Score fin de match','Le résultat'],['as-burdigala-joueur-du-mois','Joueur du mois','Le joueur'],['as-burdigala-welcome-williams-goss','Welcome Williams Goss','La recrue']];
 let clubIO = null;
 function initClub(cur){
-  $('#c-row').innerHTML = CLUB.filter(c => c[0] !== cur).map(([s,t,k]) => `<figure><a class="g" href="#/projet/${s}"><img src="img/t/${s}.webp" alt="${t}" loading="lazy"><span class="ct">${t}</span></a></figure>`).join('');
+  $('#c-row').innerHTML = CLUB.filter(c => c[0] !== cur).map(([s,t,k]) => `<figure><a class="g" href="#/projet/${s}"><img src="img/t/${s}.webp" alt="" loading="lazy"><span class="ct">${t}</span></a></figure>`).join('');
   initKits(); initCharte(); stageBuild(cur); setTimeout(stageUpdate, 80);
   const pg = $('#proj');
   if (!clubIO){
